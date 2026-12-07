@@ -104,6 +104,56 @@ export class Store {
     return rowCount ?? 0;
   }
 
+  // ---- brief delivery queue ---------------------------------------------
+
+  async enqueueBrief(body: string, poolCount: number): Promise<string> {
+    const { rows } = await this.pool.query<{ id: string }>(
+      `INSERT INTO briefs (pool_count, body, status) VALUES ($1,$2,'pending') RETURNING id`,
+      [poolCount, body],
+    );
+    return rows[0]!.id;
+  }
+
+  /**
+   * Oldest first, and only those still worth trying. A brief that has failed
+   * many times or is a day old is dropped rather than retried for ever: a
+   * stale market brief has no value, and an unbounded queue would eventually
+   * be its own problem on a small disk.
+   */
+  async pendingBriefs(maxAttempts: number, maxAgeHours: number): Promise<{ id: string; body: string; attempts: number }[]> {
+    const { rows } = await this.pool.query(
+      `SELECT id, body, attempts FROM briefs
+        WHERE status = 'pending' AND attempts < $1
+          AND created_at > now() - ($2 || ' hours')::interval
+        ORDER BY created_at ASC LIMIT 20`,
+      [maxAttempts, maxAgeHours],
+    );
+    return rows.map((r) => ({ id: r.id, body: r.body, attempts: r.attempts }));
+  }
+
+  async markBriefSent(id: string): Promise<void> {
+    await this.pool.query(
+      `UPDATE briefs SET status='sent', sent_at=now(), attempts=attempts+1, last_attempt_at=now(), last_error=NULL WHERE id=$1`,
+      [id],
+    );
+  }
+
+  async markBriefFailed(id: string, error: string): Promise<void> {
+    await this.pool.query(
+      `UPDATE briefs SET attempts=attempts+1, last_attempt_at=now(), last_error=$2 WHERE id=$1`,
+      [id, error.slice(0, 500)],
+    );
+  }
+
+  async expireStaleBriefs(maxAttempts: number, maxAgeHours: number): Promise<number> {
+    const { rowCount } = await this.pool.query(
+      `UPDATE briefs SET status='expired'
+        WHERE status='pending' AND (attempts >= $1 OR created_at <= now() - ($2 || ' hours')::interval)`,
+      [maxAttempts, maxAgeHours],
+    );
+    return rowCount ?? 0;
+  }
+
   // ---- outcome tracking -------------------------------------------------
 
   /**

@@ -81,3 +81,16 @@ CREATE TABLE IF NOT EXISTS outcomes (
   worst_price_drop_pct     DOUBLE PRECISION
 );
 CREATE INDEX IF NOT EXISTS outcomes_label ON outcomes (label);
+
+-- Briefs are queued before they are sent, so a send failure costs the delivery
+-- and nothing else: the scan's data is already committed, and the next run
+-- picks the brief up again.
+ALTER TABLE briefs ADD COLUMN IF NOT EXISTS status          TEXT NOT NULL DEFAULT 'pending'
+  CONSTRAINT briefs_status_valid CHECK (status IN ('pending','sent','expired'));
+ALTER TABLE briefs ADD COLUMN IF NOT EXISTS attempts        INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE briefs ADD COLUMN IF NOT EXISTS last_error      TEXT;
+ALTER TABLE briefs ADD COLUMN IF NOT EXISTS last_attempt_at TIMESTAMPTZ;
+ALTER TABLE briefs ADD COLUMN IF NOT EXISTS created_at      TIMESTAMPTZ NOT NULL DEFAULT now();
+ALTER TABLE briefs ALTER COLUMN sent_at DROP NOT NULL;
+ALTER TABLE briefs ALTER COLUMN sent_at DROP DEFAULT;
+CREATE INDEX IF NOT EXISTS briefs_pending ON briefs (status, created_at) WHERE status = 'pending';
