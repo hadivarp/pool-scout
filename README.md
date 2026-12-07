@@ -81,6 +81,31 @@ Data provided by CoinGecko — <https://www.coingecko.com>
 
 Shown on every Telegram brief, per CoinGecko's attribution guide.
 
+## Outcome tracking
+
+Scoring a pool is only half of it; the other half is finding out whether the
+score was right. Every pool gets a baseline reading when it is first seen, then
+re-checks at +1h, +6h and +24h recording liquidity, price and holder count.
+
+From those readings each pool is labelled:
+
+| Label | Meaning |
+|---|---|
+| `rug` | liquidity or price fell more than 90% from the baseline within 24h |
+| `gone` | the data source stopped returning the token |
+| `survived` | reached 24h without either |
+| `pending` | not yet settled |
+
+`gone` is deliberately kept apart from `rug`. A token that disappears has
+almost certainly failed, but "it can no longer be seen" is a weaker claim than
+"its liquidity was watched falling 90%", and merging the two would inflate the
+rug rate. Analysis can combine them; the labeller does not make that choice.
+
+Nothing in the labelling path can see a score, so no rule grades its own work.
+`docs/BACKTEST.md` fixes the measurement method — precision and recall per
+rule, weights set from measured lift rather than firing rate — before the
+numbers exist.
+
 ## Not financial advice
 
 A score is a summary of mechanical checks, not a judgement about a project or
