@@ -1,8 +1,14 @@
+import { setDefaultResultOrder } from 'node:dns';
 import { loadConfig } from './config.ts';
 import { runScan } from './pipeline/scan.ts';
 import { formatBrief } from './telegram/format.ts';
 import { Store } from './db/index.ts';
 import { deliverPending } from './telegram/deliver.ts';
+
+// This host has no global IPv6 address, but DNS still answers with AAAA
+// records. Node's fetch does its own address selection and ignores the
+// system's gai.conf preference, so it is set explicitly here.
+setDefaultResultOrder('ipv4first');
 
 const cfg = loadConfig();
 

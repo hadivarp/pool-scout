@@ -1,7 +1,13 @@
+import { setDefaultResultOrder } from 'node:dns';
 import { loadConfig } from '../config.ts';
 import { Store } from '../db/index.ts';
 import { makeProvider } from '../providers/index.ts';
 import { CHECKPOINTS, label } from '../outcomes/label.ts';
+
+// This host has no global IPv6 address, but DNS still answers with AAAA
+// records. Node's fetch does its own address selection and ignores the
+// system's gai.conf preference, so it is set explicitly here.
+setDefaultResultOrder('ipv4first');
 
 export interface ObserveResult {
   taken: Record<string, number>;
