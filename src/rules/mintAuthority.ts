@@ -9,7 +9,7 @@ export const mintAuthorityLive: Rule = {
   id: 'mint_authority_live',
   title: 'Mint authority still active',
   severity: 'critical',
-  weight: 35,
+  weight: 30,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.mint === null) {
       return unevaluated(this, 'mint account could not be read from Solana RPC');

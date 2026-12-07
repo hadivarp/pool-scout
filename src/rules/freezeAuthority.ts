@@ -5,7 +5,7 @@ export const freezeAuthorityLive: Rule = {
   id: 'freeze_authority_live',
   title: 'Freeze authority still active',
   severity: 'high',
-  weight: 25,
+  weight: 20,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.mint === null) {
       return unevaluated(this, 'mint account could not be read from Solana RPC');

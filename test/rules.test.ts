@@ -1,9 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assess, verdictFor } from '../src/rules/engine.ts';
+import { holderConcentration } from '../src/rules/holderConcentration.ts';
 import { mintAuthorityLive } from '../src/rules/mintAuthority.ts';
 import { thinLiquidity, THIN_LIQUIDITY_USD } from '../src/rules/thinLiquidity.ts';
 import { abnormalEarlyTrades } from '../src/rules/abnormalEarlyTrades.ts';
+import { riskyTokenExtensions } from '../src/rules/tokenExtensions.ts';
+import { serialDeployer, PRIOR_MINTS_NOTABLE } from '../src/rules/serialDeployer.ts';
+import { fewHolders, MIN_HOLDERS } from '../src/rules/fewHolders.ts';
+import { devHoldings } from '../src/rules/devHoldings.ts';
+import type { DevFacts } from '../src/rules/types.ts';
 import type { MintFacts, PoolSnapshot, RuleContext } from '../src/rules/types.ts';
 
 const NOW = new Date('2026-12-07T12:00:00Z');
@@ -37,6 +43,7 @@ function mint(over: Partial<MintFacts> = {}): MintFacts {
     supply: '1000000',
     decimals: 6,
     extensions: [],
+    extensionState: {},
     fetchedAt: NOW.toISOString(),
     rawSource: 'solana-rpc:getAccountInfo',
     ...over,
@@ -77,10 +84,13 @@ test('a null reserve is unevaluated, not a passing liquidity check', () => {
 });
 
 test('coverage falls when inputs are missing', () => {
-  const full = assess(ctx({ holders: { mint: 'm', topHolderPct: 5, top10Pct: null, holderCount: null, fetchedAt: NOW.toISOString(), rawSource: 'test' } }));
-  const starved = assess(ctx({ mint: null, pool: pool({ reserveUsd: null, transactions: {} }) }));
-  assert.equal(full.coverage, 1);
-  assert.ok(starved.coverage < 0.3, `expected low coverage, got ${starved.coverage}`);
+  const full = assess(ctx({
+    holders: { mint: 'm', topHolderPct: 5, top10Pct: null, holderCount: 120, fetchedAt: NOW.toISOString(), rawSource: 'test' },
+    dev: { devAddress: 'D', priorMints: 2, devBalancePct: 1, launchpad: 'x', fetchedAt: NOW.toISOString(), rawSource: 'test' },
+  }));
+  const starved = assess(ctx({ mint: null, holders: null, dev: null, pool: pool({ reserveUsd: null, transactions: {} }) }));
+  assert.equal(full.coverage, 1, 'every rule should run when every input is present');
+  assert.equal(starved.coverage, 0, 'nothing can be judged without inputs');
   assert.equal(starved.score, 0);
   assert.equal(starved.verdict, 'clear');  // score says clear, coverage says do not trust it
 });
@@ -129,4 +139,67 @@ test('evidence cites the path the provider actually used', () => {
 
   const cg = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: 100 }) }));
   assert.equal(cg.evidence[0]?.field, 'attributes.reserve_in_usd');
+});
+
+
+function dev(over: Partial<DevFacts> = {}): DevFacts {
+  return { devAddress: 'Dev1111', priorMints: 1, devBalancePct: 1, launchpad: 'pump.fun', fetchedAt: NOW.toISOString(), rawSource: 'jupiter:/tokens/v2/search', ...over };
+}
+
+test('a permanent delegate is caught and the delegate is quoted', () => {
+  const f = riskyTokenExtensions.evaluate(ctx({
+    mint: mint({ extensions: ['metadataPointer', 'permanentDelegate'], extensionState: { permanentDelegate: { delegate: 'Del9999' } } }),
+  }));
+  assert.equal(f.triggered, true);
+  assert.equal(f.score, 30);
+  assert.match(f.test, /permanentDelegate/);
+  const state = f.evidence.find((e) => e.field.includes('permanentDelegate]'));
+  assert.deepEqual(state?.value, { delegate: 'Del9999' });
+});
+
+test('harmless extensions do not trigger but are still listed', () => {
+  const f = riskyTokenExtensions.evaluate(ctx({ mint: mint({ extensions: ['metadataPointer', 'tokenMetadata'] }) }));
+  assert.equal(f.evaluated, true);
+  assert.equal(f.triggered, false);
+  assert.match(f.explanation, /metadataPointer, tokenMetadata/);
+});
+
+test('extension score is capped at the rule weight', () => {
+  const f = riskyTokenExtensions.evaluate(ctx({ mint: mint({ extensions: ['permanentDelegate', 'transferHook', 'nonTransferable'] }) }));
+  assert.equal(f.score, riskyTokenExtensions.weight);
+});
+
+test('serial deployer scales on a log curve, not linearly', () => {
+  const quiet = serialDeployer.evaluate(ctx({ dev: dev({ priorMints: PRIOR_MINTS_NOTABLE - 1 }) }));
+  const some = serialDeployer.evaluate(ctx({ dev: dev({ priorMints: 30 }) }));
+  const mill = serialDeployer.evaluate(ctx({ dev: dev({ priorMints: 996 }) }));
+  assert.equal(quiet.triggered, false);
+  assert.equal(some.triggered, true);
+  assert.ok(mill.score > some.score);
+  assert.equal(mill.score, serialDeployer.weight);
+  assert.match(mill.explanation, /996 tokens before/);
+});
+
+test('deployer history missing is unevaluated, not a clean deployer', () => {
+  const f = serialDeployer.evaluate(ctx({ dev: dev({ priorMints: null }) }));
+  assert.equal(f.evaluated, false);
+  assert.equal(f.score, 0);
+});
+
+test('few holders scales toward the floor', () => {
+  const two = fewHolders.evaluate(ctx({ holders: { mint: 'm', topHolderPct: null, top10Pct: null, holderCount: 2, fetchedAt: NOW.toISOString(), rawSource: 'jupiter' } }));
+  const many = fewHolders.evaluate(ctx({ holders: { mint: 'm', topHolderPct: null, top10Pct: null, holderCount: MIN_HOLDERS, fetchedAt: NOW.toISOString(), rawSource: 'jupiter' } }));
+  assert.equal(two.triggered, true);
+  assert.equal(many.triggered, false);
+  assert.ok(two.score >= fewHolders.weight - 1);
+});
+
+test('dev holdings is reported separately from top-holder share', () => {
+  const f = devHoldings.evaluate(ctx({ dev: dev({ devBalancePct: 42.5 }) }));
+  assert.equal(f.triggered, true);
+  assert.equal(f.evidence[0]?.field, 'audit.devBalancePercentage');
+  assert.match(f.explanation, /42\.50%/);
+  // and the holder-concentration rule must not borrow it
+  const hc = holderConcentration.evaluate(ctx({ holders: { mint: 'm', topHolderPct: null, top10Pct: null, holderCount: 9, fetchedAt: NOW.toISOString(), rawSource: 'jupiter' } }));
+  assert.equal(hc.evaluated, false);
 });

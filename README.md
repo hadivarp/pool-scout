@@ -21,14 +21,23 @@ Not evaluated (no data): holder_concentration
 
 | Rule | Weight | Fires when | Source of truth |
 |---|---|---|---|
-| `mint_authority_live` | 35 | `mintAuthority !== null` | Solana RPC `getAccountInfo` |
-| `freeze_authority_live` | 25 | `freezeAuthority !== null` | Solana RPC `getAccountInfo` |
-| `thin_liquidity` | 20 | `reserve_in_usd < $5,000`, scaled by depth | CoinGecko onchain |
-| `holder_concentration` | 20 | top wallet > 25% of supply | CoinGecko onchain token info |
-| `abnormal_early_trades` | 20 | trades-per-wallet > 3.0, or first-hour volume > 2× reserve | CoinGecko onchain |
+| `mint_authority_live` | 30 | `mintAuthority !== null` | Solana RPC `getAccountInfo` |
+| `freeze_authority_live` | 20 | `freezeAuthority !== null` | Solana RPC `getAccountInfo` |
+| `risky_token_extension` | 30 | Token-2022 `permanentDelegate`, `transferHook`, `transferFeeConfig`, `defaultAccountState`, `nonTransferable`, `confidentialTransferMint` | Solana RPC `getAccountInfo` |
+| `thin_liquidity` | 15 | pool reserve < $5,000, scaled by depth | provider |
+| `holder_concentration` | 15 | top wallet > 25% of supply | provider (CoinGecko only) |
+| `few_holders` | 10 | fewer than 25 distinct holders | provider |
+| `dev_holdings` | 15 | deployer holds > 10% of supply | provider |
+| `serial_deployer` | 15 | deployer has ≥ 10 prior mints, log-scaled to 100 | provider |
+| `abnormal_early_trades` | 15 | trades-per-wallet > 3.0, or first-hour volume > 2× reserve | provider |
 
-Score is the capped sum of triggered rules. Bands: `clear` 0–14, `watch` 15–34,
-`risky` 35–59, `avoid` 60+.
+Weights sum above 100 on purpose; the engine caps the total, so a pool does not
+need every rule to fire to reach the top band. Bands: `clear` 0–14, `watch`
+15–34, `risky` 35–59, `avoid` 60+.
+
+Each assessment also carries **coverage**, the fraction of rules that actually
+ran. A score of 0 over two rules is not the same result as a score of 0 over
+nine, and the brief says which it is.
 
 ## Setup
 

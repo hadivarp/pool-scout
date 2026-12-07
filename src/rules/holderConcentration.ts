@@ -7,7 +7,7 @@ export const holderConcentration: Rule = {
   id: 'holder_concentration',
   title: 'Supply concentrated in one wallet',
   severity: 'high',
-  weight: 20,
+  weight: 15,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.holders === null || ctx.holders.topHolderPct === null) {
       return unevaluated(this, 'holder distribution not available from this data source');

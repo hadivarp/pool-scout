@@ -65,12 +65,15 @@ export interface MintFacts {
   supply: string;
   decimals: number;
   extensions: string[];
+  /** keyed by extension name, the `state` object exactly as the RPC returned it */
+  extensionState: Record<string, unknown>;
   fetchedAt: string;
   rawSource: string;
 }
 
 export interface HolderFacts {
   mint: string;
+  /** share held by the single largest wallet; null when the source has no such field */
   topHolderPct: number | null;
   top10Pct: number | null;
   holderCount: number | null;

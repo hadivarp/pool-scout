@@ -18,7 +18,7 @@ export const abnormalEarlyTrades: Rule = {
   id: 'abnormal_early_trades',
   title: 'Early trading pattern looks inorganic',
   severity: 'medium',
-  weight: 20,
+  weight: 15,
   evaluate(ctx: RuleContext): Finding {
     const tx = ctx.pool.transactions.h1;
     const volume = ctx.pool.volumeUsd.h1 ?? null;

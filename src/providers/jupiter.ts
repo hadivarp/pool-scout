@@ -89,7 +89,8 @@ export class JupiterProvider implements PoolDataProvider {
       if (t.holderCount !== undefined || t.audit?.devBalancePercentage !== undefined) {
         holders.set(t.id, {
           mint: t.id,
-          topHolderPct: t.audit?.devBalancePercentage ?? null,
+          topHolderPct: null, // Jupiter does not expose a top-holder share
+
           top10Pct: null,
           holderCount: t.holderCount ?? null,
           fetchedAt: seenAt,

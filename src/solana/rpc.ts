@@ -5,7 +5,7 @@ interface ParsedMintInfo {
   freezeAuthority?: string | null;
   supply?: string;
   decimals?: number;
-  extensions?: { extension: string }[];
+  extensions?: { extension: string; state?: unknown }[];
 }
 
 /**
@@ -35,6 +35,7 @@ export class SolanaRpc {
       supply: info.supply ?? '0',
       decimals: info.decimals ?? 0,
       extensions: (info.extensions ?? []).map((e) => e.extension),
+      extensionState: Object.fromEntries((info.extensions ?? []).map((e) => [e.extension, e.state ?? null])),
       fetchedAt,
       rawSource: 'solana-rpc:getAccountInfo',
     };
