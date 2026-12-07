@@ -42,7 +42,7 @@ function mint(over: Partial<MintFacts> = {}): MintFacts {
   };
 }
 
-const ctx = (over: Partial<RuleContext> = {}): RuleContext => ({ pool: pool(), mint: mint(), holders: null, now: NOW, ...over });
+const ctx = (over: Partial<RuleContext> = {}): RuleContext => ({ pool: pool(), mint: mint(), holders: null, dev: null, now: NOW, ...over });
 
 test('revoked mint authority does not trigger', () => {
   const f = mintAuthorityLive.evaluate(ctx());
@@ -59,11 +59,29 @@ test('live mint authority triggers and names the holder', () => {
   assert.equal(f.evidence[0]?.value, 'Auth9999');
 });
 
-test('a rule with no input reports itself as skipped, never as a pass', () => {
+test('a rule with no input reports itself as unevaluated, never as a pass', () => {
   const f = mintAuthorityLive.evaluate(ctx({ mint: null }));
+  assert.equal(f.evaluated, false);
   assert.equal(f.triggered, false);
-  assert.equal(f.evidence.length, 0);
+  assert.match(f.explanation, /^Not evaluated:/);
   assert.equal(assess(ctx({ mint: null })).skipped.includes('mint_authority_live'), true);
+});
+
+test('a null reserve is unevaluated, not a passing liquidity check', () => {
+  const f = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: null }) }));
+  assert.equal(f.evaluated, false);
+  assert.equal(f.triggered, false);
+  // the gap must still carry the field it looked at
+  assert.equal(f.evidence[0]?.field, 'attributes.reserve_in_usd');
+});
+
+test('coverage falls when inputs are missing', () => {
+  const full = assess(ctx({ holders: { mint: 'm', topHolderPct: 5, top10Pct: null, holderCount: null, fetchedAt: NOW.toISOString(), rawSource: 'test' } }));
+  const starved = assess(ctx({ mint: null, pool: pool({ reserveUsd: null, transactions: {} }) }));
+  assert.equal(full.coverage, 1);
+  assert.ok(starved.coverage < 0.3, `expected low coverage, got ${starved.coverage}`);
+  assert.equal(starved.score, 0);
+  assert.equal(starved.verdict, 'clear');  // score says clear, coverage says do not trust it
 });
 
 test('thin liquidity scales with how far below the floor it sits', () => {
@@ -74,8 +92,9 @@ test('thin liquidity scales with how far below the floor it sits', () => {
   assert.ok(almostEmpty.score <= thinLiquidity.weight);
 });
 
-test('too few trades is not judged', () => {
+test('too few trades is unevaluated, not a pass', () => {
   const f = abnormalEarlyTrades.evaluate(ctx({ pool: pool({ transactions: { h1: { buys: 2, sells: 1, buyers: 2, sellers: 1 } } }) }));
+  assert.equal(f.evaluated, false);
   assert.equal(f.triggered, false);
   assert.match(f.explanation, /too few/);
 });
@@ -93,7 +112,7 @@ test('verdict bands', () => {
   assert.equal(verdictFor(75), 'avoid');
 });
 
-test('every finding carries evidence or declares itself unevaluated', () => {
+test('every triggered finding carries evidence', () => {
   const a = assess(ctx({ mint: mint({ mintAuthority: 'A', freezeAuthority: 'B' }), pool: pool({ reserveUsd: 100 }) }));
   for (const f of a.findings) {
     if (f.triggered) assert.ok(f.evidence.length > 0, `${f.ruleId} fired without evidence`);

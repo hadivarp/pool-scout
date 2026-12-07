@@ -1,4 +1,4 @@
-import { type Rule, type RuleContext, type Finding, type Evidence, triggered, notTriggered } from './types.ts';
+import { type Rule, type RuleContext, type Finding, type Evidence, triggered, passed, unevaluated } from './types.ts';
 
 export const MIN_TRADES_TO_JUDGE = 8;
 export const TRADES_PER_TRADER_LIMIT = 3.0;
@@ -30,13 +30,13 @@ export const abnormalEarlyTrades: Rule = {
     ];
 
     if (tx === undefined) {
-      return notTriggered(this, 'transactions.h1 missing', 'No first-hour trade counts were reported, so this rule did not run.', ev);
+      return unevaluated(this, 'no first-hour trade counts reported by the data source', ev);
     }
 
     const trades = tx.buys + tx.sells;
     const traders = Math.max(tx.buyers + tx.sellers, 0);
     if (trades < MIN_TRADES_TO_JUDGE) {
-      return notTriggered(this, `trades ${trades} < ${MIN_TRADES_TO_JUDGE}`, `Only ${trades} trades in the first hour, too few to judge the pattern.`, ev);
+      return unevaluated(this, `only ${trades} trades in the first hour, too few to judge the pattern (need ${MIN_TRADES_TO_JUDGE})`, ev);
     }
 
     const reasons: string[] = [];
@@ -59,7 +59,7 @@ export const abnormalEarlyTrades: Rule = {
     }
 
     if (reasons.length === 0) {
-      return notTriggered(this, `trades ${trades}, wallets ${traders}`, `First-hour activity (${trades} trades, ${traders} wallet slots) is within both thresholds.`, ev);
+      return passed(this, `trades ${trades}, wallets ${traders}`, `First-hour activity (${trades} trades, ${traders} wallet slots) is within both thresholds.`, ev);
     }
 
     return triggered(

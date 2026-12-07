@@ -29,19 +29,19 @@ export class Store {
     try {
       await client.query('BEGIN');
       const { rows } = await client.query<{ id: string }>(
-        `INSERT INTO assessments (pool_address, score, verdict, assessed_at)
-         VALUES ($1,$2,$3,$4)
+        `INSERT INTO assessments (pool_address, score, verdict, coverage, assessed_at)
+         VALUES ($1,$2,$3,$4,$5)
          ON CONFLICT (pool_address, assessed_at) DO NOTHING
          RETURNING id`,
-        [a.poolAddress, a.score, a.verdict, a.assessedAt],
+        [a.poolAddress, a.score, a.verdict, a.coverage, a.assessedAt],
       );
       const id = rows[0]?.id;
       if (id !== undefined) {
         for (const f of a.findings) {
           await client.query(
-            `INSERT INTO findings (assessment_id, rule_id, triggered, score, severity, test, explanation, evidence)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-            [id, f.ruleId, f.triggered, f.score, f.severity, f.test, f.explanation, JSON.stringify(f.evidence)],
+            `INSERT INTO findings (assessment_id, rule_id, evaluated, triggered, score, severity, test, explanation, evidence)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+            [id, f.ruleId, f.evaluated, f.triggered, f.score, f.severity, f.test, f.explanation, JSON.stringify(f.evidence)],
           );
         }
       }
@@ -57,7 +57,7 @@ export class Store {
   /** Pools never briefed before, worst first. */
   async unbriefed(limit: number): Promise<Assessment[]> {
     const { rows } = await this.pool.query(
-      `SELECT a.pool_address, p.name, a.score, a.verdict, a.assessed_at
+      `SELECT a.pool_address, p.name, a.score, a.verdict, a.coverage, a.assessed_at
          FROM assessments a JOIN pools p USING (pool_address)
         WHERE a.assessed_at > now() - interval '24 hours'
         ORDER BY a.score DESC LIMIT $1`,
@@ -65,7 +65,7 @@ export class Store {
     );
     return rows.map((r) => ({
       poolAddress: r.pool_address, name: r.name, score: r.score, verdict: r.verdict,
-      findings: [], skipped: [], assessedAt: new Date(r.assessed_at).toISOString(),
+      coverage: r.coverage, findings: [], skipped: [], assessedAt: new Date(r.assessed_at).toISOString(),
     }));
   }
 

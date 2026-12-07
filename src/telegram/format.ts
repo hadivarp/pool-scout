@@ -1,5 +1,4 @@
 import type { Assessment } from '../rules/engine.ts';
-import { CoingeckoClient } from '../coingecko/client.ts';
 
 const MARK: Record<string, string> = { clear: '🟢', watch: '🟡', risky: '🟠', avoid: '🔴' };
 
@@ -22,13 +21,15 @@ export function formatAssessment(a: Assessment): string {
       }
     }
   }
-  if (a.skipped.length > 0) lines.push(`<i>Not evaluated (no data): ${a.skipped.join(', ')}</i>`);
+  if (a.skipped.length > 0) {
+    lines.push(`<i>Not evaluated (${Math.round(a.coverage * 100)}% rule coverage): ${a.skipped.join(', ')}</i>`);
+  }
   return lines.join('\n');
 }
 
-export function formatBrief(assessments: Assessment[], windowLabel: string): string {
+export function formatBrief(assessments: Assessment[], windowLabel: string, attribution: string): string {
   const head = `<b>Pool Scout — ${esc(windowLabel)}</b>\n${assessments.length} new Solana pools screened.\n`;
   const body = assessments.map(formatAssessment).join('\n\n');
-  const foot = `\n\n<i>${esc(CoingeckoClient.ATTRIBUTION)}. Authority flags read from Solana RPC. Not financial advice.</i>`;
+  const foot = `\n\n<i>${esc(attribution)}. Authority flags read from Solana RPC. Not financial advice.</i>`;
   return head + '\n' + body + foot;
 }

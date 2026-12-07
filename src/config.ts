@@ -1,6 +1,9 @@
 export type CoingeckoTier = 'public' | 'demo' | 'pro';
+export type ProviderId = 'jupiter' | 'coingecko';
 
 export interface Config {
+  /** which pool-data source to screen from; jupiter needs no credential */
+  provider: ProviderId;
   coingecko: { tier: CoingeckoTier; apiKey: string | undefined; baseUrl: string; headerName: string | undefined };
   solanaRpcUrl: string;
   databaseUrl: string;
@@ -33,14 +36,19 @@ function int(name: string, fallback: number): number {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  const provider = (env.POOL_PROVIDER ?? 'jupiter') as ProviderId;
+  if (!['jupiter', 'coingecko'].includes(provider)) {
+    throw new Error(`POOL_PROVIDER must be jupiter|coingecko, got ${JSON.stringify(provider)}`);
+  }
   const tier = (env.COINGECKO_TIER ?? 'public') as CoingeckoTier;
   if (!['public', 'demo', 'pro'].includes(tier)) {
     throw new Error(`COINGECKO_TIER must be public|demo|pro, got ${JSON.stringify(tier)}`);
   }
-  if (tier !== 'public' && !env.COINGECKO_API_KEY) {
+  if (provider === 'coingecko' && tier !== 'public' && !env.COINGECKO_API_KEY) {
     throw new Error(`COINGECKO_TIER=${tier} requires COINGECKO_API_KEY`);
   }
   return {
+    provider,
     coingecko: { tier, apiKey: env.COINGECKO_API_KEY, ...resolveTier(tier) },
     solanaRpcUrl: env.SOLANA_RPC_URL ?? 'https://api.mainnet-beta.solana.com',
     databaseUrl: env.DATABASE_URL ?? '',

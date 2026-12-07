@@ -18,6 +18,12 @@ export interface Evidence {
 export interface Finding {
   ruleId: string;
   title: string;
+  /**
+   * False when the rule could not run because its input was missing. A rule
+   * that did not run must never be read as a pass, so this is explicit rather
+   * than inferred from whether evidence happens to be present.
+   */
+  evaluated: boolean;
   triggered: boolean;
   /** 0-100 contribution to the pool's risk score; 0 when not triggered */
   score: number;
@@ -66,10 +72,22 @@ export interface HolderFacts {
   rawSource: string;
 }
 
+/** Signals about the wallet that deployed the token. */
+export interface DevFacts {
+  devAddress: string | null;
+  /** how many tokens this deployer has minted before, if the source reports it */
+  priorMints: number | null;
+  devBalancePct: number | null;
+  launchpad: string | null;
+  fetchedAt: string;
+  rawSource: string;
+}
+
 export interface RuleContext {
   pool: PoolSnapshot;
   mint: MintFacts | null;
   holders: HolderFacts | null;
+  dev: DevFacts | null;
   now: Date;
 }
 
@@ -82,10 +100,20 @@ export interface Rule {
   evaluate(ctx: RuleContext): Finding;
 }
 
-export function notTriggered(rule: Rule, test: string, explanation: string, evidence: Evidence[]): Finding {
-  return { ruleId: rule.id, title: rule.title, triggered: false, score: 0, severity: rule.severity, test, evidence, explanation };
+/** The rule ran against real values and nothing was wrong. */
+export function passed(rule: Rule, test: string, explanation: string, evidence: Evidence[]): Finding {
+  return { ruleId: rule.id, title: rule.title, evaluated: true, triggered: false, score: 0, severity: rule.severity, test, evidence, explanation };
+}
+
+/** The rule could not run. Reported as a gap, never as a clean result. */
+export function unevaluated(rule: Rule, reason: string, evidence: Evidence[] = []): Finding {
+  return {
+    ruleId: rule.id, title: rule.title, evaluated: false, triggered: false, score: 0,
+    severity: rule.severity, test: reason,
+    explanation: `Not evaluated: ${reason}.`, evidence,
+  };
 }
 
 export function triggered(rule: Rule, score: number, test: string, explanation: string, evidence: Evidence[]): Finding {
-  return { ruleId: rule.id, title: rule.title, triggered: true, score, severity: rule.severity, test, evidence, explanation };
+  return { ruleId: rule.id, title: rule.title, evaluated: true, triggered: true, score, severity: rule.severity, test, evidence, explanation };
 }

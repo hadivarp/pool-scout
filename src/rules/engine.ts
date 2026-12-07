@@ -11,6 +11,8 @@ export interface Assessment {
   findings: Finding[];
   /** rules that could not run because their input was missing */
   skipped: string[];
+  /** how much of the rule set actually ran, 0-1; a low number means a weak verdict */
+  coverage: number;
   assessedAt: string;
 }
 
@@ -24,8 +26,10 @@ export function verdictFor(score: number): Verdict {
 export function assess(ctx: RuleContext, rules: readonly Rule[] = RULES): Assessment {
   const findings = rules.map((rule) => rule.evaluate(ctx));
   const score = Math.min(100, findings.reduce((sum, f) => sum + f.score, 0));
-  const skipped = findings.filter((f) => !f.triggered && f.evidence.length === 0).map((f) => f.ruleId);
+  const skipped = findings.filter((f) => !f.evaluated).map((f) => f.ruleId);
+  const coverage = rules.length === 0 ? 0 : findings.filter((f) => f.evaluated).length / rules.length;
   return {
+    coverage,
     poolAddress: ctx.pool.poolAddress,
     name: ctx.pool.name,
     score,

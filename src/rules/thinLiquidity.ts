@@ -1,4 +1,4 @@
-import { type Rule, type RuleContext, type Finding, triggered, notTriggered } from './types.ts';
+import { type Rule, type RuleContext, type Finding, triggered, passed, unevaluated } from './types.ts';
 
 export const THIN_LIQUIDITY_USD = 5_000;
 
@@ -12,10 +12,10 @@ export const thinLiquidity: Rule = {
     const reserve = ctx.pool.reserveUsd;
     const ev = [{ source: ctx.pool.rawSource, field: 'attributes.reserve_in_usd', value: reserve, fetchedAt: ctx.pool.fetchedAt }];
     if (reserve === null) {
-      return notTriggered(this, 'reserve_in_usd === null', 'Reserve was not reported for this pool, so this rule did not run.', ev);
+      return unevaluated(this, 'pool reserve was not reported by the data source', ev);
     }
     if (reserve >= THIN_LIQUIDITY_USD) {
-      return notTriggered(this, `reserve_in_usd ${reserve} >= ${THIN_LIQUIDITY_USD}`, `Pool holds $${reserve.toLocaleString('en-US')} of reserve, above the $${THIN_LIQUIDITY_USD.toLocaleString('en-US')} floor.`, ev);
+      return passed(this, `reserve_in_usd ${reserve} >= ${THIN_LIQUIDITY_USD}`, `Pool holds $${reserve.toLocaleString('en-US')} of reserve, above the $${THIN_LIQUIDITY_USD.toLocaleString('en-US')} floor.`, ev);
     }
     // Scale the score: at the floor it contributes nothing, at zero the full weight.
     const score = Math.round(this.weight * (1 - reserve / THIN_LIQUIDITY_USD));

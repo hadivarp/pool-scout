@@ -4,9 +4,9 @@ import { TelegramBot } from './telegram/bot.ts';
 import { formatBrief } from './telegram/format.ts';
 
 const cfg = loadConfig();
-const { assessments, screened } = await runScan({ persist: Boolean(cfg.databaseUrl) });
+const { assessments, screened, attribution } = await runScan({ persist: Boolean(cfg.databaseUrl) });
 const notable = assessments.filter((a) => a.verdict !== 'clear');
-const brief = formatBrief(notable.length > 0 ? notable : assessments.slice(0, 3), new Date().toISOString().slice(0, 16) + ' UTC');
+const brief = formatBrief(notable.length > 0 ? notable : assessments.slice(0, 3), new Date().toISOString().slice(0, 16) + ' UTC', attribution);
 
 if (cfg.telegram.botToken && cfg.telegram.chatId) {
   await new TelegramBot(cfg.telegram.botToken, cfg.telegram.chatId).send(brief);

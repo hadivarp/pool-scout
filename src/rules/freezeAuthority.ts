@@ -1,4 +1,4 @@
-import { type Rule, type RuleContext, type Finding, triggered, notTriggered } from './types.ts';
+import { type Rule, type RuleContext, type Finding, triggered, passed, unevaluated } from './types.ts';
 
 /** A live freeze authority can freeze any holder's token account, blocking sells. */
 export const freezeAuthorityLive: Rule = {
@@ -8,11 +8,11 @@ export const freezeAuthorityLive: Rule = {
   weight: 25,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.mint === null) {
-      return notTriggered(this, 'mint account not read', 'Mint account could not be read, so this rule did not run.', []);
+      return unevaluated(this, 'mint account could not be read from Solana RPC');
     }
     const ev = [{ source: ctx.mint.rawSource, field: 'result.value.data.parsed.info.freezeAuthority', value: ctx.mint.freezeAuthority, fetchedAt: ctx.mint.fetchedAt }];
     if (ctx.mint.freezeAuthority === null) {
-      return notTriggered(this, 'freezeAuthority === null', 'Freeze authority is revoked, so holder accounts cannot be frozen.', ev);
+      return passed(this, 'freezeAuthority === null', 'Freeze authority is revoked, so holder accounts cannot be frozen.', ev);
     }
     return triggered(
       this,

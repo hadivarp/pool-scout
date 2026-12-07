@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS assessments (
   pool_address TEXT NOT NULL REFERENCES pools(pool_address),
   score        INTEGER NOT NULL,
   verdict      TEXT NOT NULL,
+  -- fraction of rules that actually ran; a low score with low coverage is a
+  -- gap in the data, not a clean pool
+  coverage     REAL NOT NULL DEFAULT 0,
   assessed_at  TIMESTAMPTZ NOT NULL,
   UNIQUE (pool_address, assessed_at)
 );
@@ -24,6 +27,7 @@ CREATE TABLE IF NOT EXISTS findings (
   id            BIGSERIAL PRIMARY KEY,
   assessment_id BIGINT NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
   rule_id       TEXT NOT NULL,
+  evaluated     BOOLEAN NOT NULL DEFAULT TRUE,
   triggered     BOOLEAN NOT NULL,
   score         INTEGER NOT NULL,
   severity      TEXT NOT NULL,

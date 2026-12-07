@@ -1,4 +1,4 @@
-import { type Rule, type RuleContext, type Finding, triggered, notTriggered } from './types.ts';
+import { type Rule, type RuleContext, type Finding, triggered, passed, unevaluated } from './types.ts';
 
 export const TOP_HOLDER_PCT_LIMIT = 25;
 
@@ -10,12 +10,12 @@ export const holderConcentration: Rule = {
   weight: 20,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.holders === null || ctx.holders.topHolderPct === null) {
-      return notTriggered(this, 'top holder share unavailable', 'Holder distribution was not available, so this rule did not run.', []);
+      return unevaluated(this, 'holder distribution not available from this data source');
     }
     const pct = ctx.holders.topHolderPct;
     const ev = [{ source: ctx.holders.rawSource, field: 'top_holder_percentage', value: pct, fetchedAt: ctx.holders.fetchedAt }];
     if (pct <= TOP_HOLDER_PCT_LIMIT) {
-      return notTriggered(this, `top_holder_percentage ${pct} <= ${TOP_HOLDER_PCT_LIMIT}`, `Largest wallet holds ${pct}% of supply, within the ${TOP_HOLDER_PCT_LIMIT}% limit.`, ev);
+      return passed(this, `top_holder_percentage ${pct} <= ${TOP_HOLDER_PCT_LIMIT}`, `Largest wallet holds ${pct}% of supply, within the ${TOP_HOLDER_PCT_LIMIT}% limit.`, ev);
     }
     const over = (pct - TOP_HOLDER_PCT_LIMIT) / (100 - TOP_HOLDER_PCT_LIMIT);
     return triggered(
