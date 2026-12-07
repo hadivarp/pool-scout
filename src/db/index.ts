@@ -24,6 +24,27 @@ export class Store {
     );
   }
 
+  /**
+   * The provider's feed returns the same pools for as long as they stay
+   * recent, so a 5-minute scan re-assesses each one roughly 288 times a day.
+   * Storing every repeat would be tens of MB a day of identical rows on a
+   * small disk, and would skew any later analysis toward whichever pools
+   * lingered longest in the feed. Only a changed result is a new row.
+   */
+  async saveIfChanged(a: Assessment): Promise<boolean> {
+    const { rows } = await this.pool.query<{ score: number; verdict: string; coverage: number }>(
+      `SELECT score, verdict, coverage FROM assessments
+        WHERE pool_address = $1 ORDER BY assessed_at DESC LIMIT 1`,
+      [a.poolAddress],
+    );
+    const last = rows[0];
+    if (last !== undefined && last.score === a.score && last.verdict === a.verdict && Math.abs(last.coverage - a.coverage) < 0.001) {
+      return false;
+    }
+    await this.saveAssessment(a);
+    return true;
+  }
+
   async saveAssessment(a: Assessment): Promise<void> {
     const client = await this.pool.connect();
     try {
