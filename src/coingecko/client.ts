@@ -47,6 +47,7 @@ export class CoingeckoClient {
         baseMint: stripNetwork(p.relationships?.base_token?.data?.id),
         quoteMint: stripNetwork(p.relationships?.quote_token?.data?.id),
         reserveUsd: num(a.reserve_in_usd),
+        priceUsd: num(a.base_token_price_usd),
         fdvUsd: num(a.fdv_usd),
         volumeUsd: mapRecord(a.volume_usd as Record<string, unknown>),
         transactions: (a.transactions ?? {}) as PoolSnapshot['transactions'],
@@ -55,6 +56,7 @@ export class CoingeckoClient {
         rawSource: source,
         fieldPaths: {
           reserveUsd: 'attributes.reserve_in_usd',
+          priceUsd: 'attributes.base_token_price_usd',
           transactionsH1: 'attributes.transactions.h1',
           volumeH1: 'attributes.volume_usd.h1',
           fdvUsd: 'attributes.fdv_usd',

@@ -23,6 +23,7 @@ function pool(over: Partial<PoolSnapshot> = {}): PoolSnapshot {
     baseMint: 'Mint111111111111111111111111111111111111111',
     quoteMint: 'So11111111111111111111111111111111111111112',
     reserveUsd: 50_000,
+    priceUsd: 0.5,
     fdvUsd: 100_000,
     volumeUsd: { h1: 1_000 },
     transactions: { h1: { buys: 10, sells: 8, buyers: 9, sellers: 8 } },

@@ -43,6 +43,7 @@ export interface PoolSnapshot {
   baseMint: string;
   quoteMint: string;
   reserveUsd: number | null;
+  priceUsd: number | null;
   fdvUsd: number | null;
   volumeUsd: Record<string, number | null>;
   transactions: Record<string, { buys: number; sells: number; buyers: number; sellers: number } | undefined>;

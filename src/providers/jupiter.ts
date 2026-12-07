@@ -1,5 +1,5 @@
 import type { HolderFacts, PoolSnapshot } from '../rules/types.ts';
-import type { DevFacts, PoolDataProvider, ProviderResult } from './types.ts';
+import type { DevFacts, PoolDataProvider, ProviderResult, TokenMetrics } from './types.ts';
 
 const JUPITER_BASE = 'https://lite-api.jup.ag';
 const WSOL = 'So11111111111111111111111111111111111111112';
@@ -9,7 +9,7 @@ interface JupStats { buyVolume?: number; sellVolume?: number; numBuys?: number; 
 interface JupToken {
   id: string; name?: string; symbol?: string; decimals?: number; dev?: string;
   tokenProgram?: string; launchpad?: string; fdv?: number; mcap?: number;
-  liquidity?: number; holderCount?: number;
+  liquidity?: number; holderCount?: number; usdPrice?: number;
   organicScore?: number; organicScoreLabel?: string; tags?: string[];
   firstPool?: { id?: string; createdAt?: string }; createdAt?: string;
   audit?: { mintAuthorityDisabled?: boolean; freezeAuthorityDisabled?: boolean; devBalancePercentage?: number; devMints?: number };
@@ -62,6 +62,7 @@ export class JupiterProvider implements PoolDataProvider {
         baseMint: t.id,
         quoteMint: WSOL,
         reserveUsd: t.liquidity ?? null,
+        priceUsd: t.usdPrice ?? null,
         fdvUsd: t.fdv ?? null,
         volumeUsd: { h1: s === undefined ? null : (s.buyVolume ?? 0) + (s.sellVolume ?? 0) },
         transactions: {
@@ -80,6 +81,7 @@ export class JupiterProvider implements PoolDataProvider {
         rawSource: source,
         fieldPaths: {
           reserveUsd: 'liquidity',
+          priceUsd: 'usdPrice',
           transactionsH1: 'stats1h',
           volumeH1: 'stats1h.buyVolume+sellVolume',
           fdvUsd: 'fdv',
@@ -109,6 +111,30 @@ export class JupiterProvider implements PoolDataProvider {
     }
 
     return { pools, holders, dev };
+  }
+
+  /** Batched; up to `BATCH` mints per call to stay inside the keyless limit. */
+  async metrics(mints: string[]): Promise<Map<string, TokenMetrics>> {
+    const BATCH = 50;
+    const out = new Map<string, TokenMetrics>();
+    for (const mint of mints) {
+      out.set(mint, { mint, found: false, liquidityUsd: null, priceUsd: null, holderCount: null, source: 'jupiter:/tokens/v2/search' });
+    }
+    for (let i = 0; i < mints.length; i += BATCH) {
+      const slice = mints.slice(i, i + BATCH);
+      const found = await this.json<JupToken[]>(`/tokens/v2/search?query=${slice.join(',')}`).catch(() => []);
+      for (const t of found) {
+        out.set(t.id, {
+          mint: t.id,
+          found: true,
+          liquidityUsd: t.liquidity ?? null,
+          priceUsd: t.usdPrice ?? null,
+          holderCount: t.holderCount ?? null,
+          source: 'jupiter:/tokens/v2/search',
+        });
+      }
+    }
+    return out;
   }
 
   private async json<T>(path: string): Promise<T> {

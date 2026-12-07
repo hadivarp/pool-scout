@@ -30,6 +30,15 @@ export async function runScan(opts: { persist: boolean } = { persist: true }): P
     assessments.push(a);
     if (store) {
       await store.upsertPool(pool);
+      // t0 is the reading the outcome labels are measured against, so it is
+      // written from the same snapshot that was scored, not re-fetched later.
+      await store.recordBaseline(pool.poolAddress, pool.baseMint, {
+        found: true,
+        liquidityUsd: pool.reserveUsd,
+        priceUsd: pool.priceUsd,
+        holderCount: holders.get(pool.baseMint)?.holderCount ?? null,
+        source: pool.rawSource,
+      });
       if (await store.saveIfChanged(a)) stored += 1;
     }
   }

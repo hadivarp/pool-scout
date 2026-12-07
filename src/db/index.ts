@@ -2,6 +2,7 @@ import pg from 'pg';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Assessment } from '../rules/engine.ts';
+import type { Reading, Verdict } from '../outcomes/label.ts';
 import type { PoolSnapshot } from '../rules/types.ts';
 
 export class Store {
@@ -101,6 +102,87 @@ export class Store {
       [retentionDays],
     );
     return rowCount ?? 0;
+  }
+
+  // ---- outcome tracking -------------------------------------------------
+
+  /** Baseline reading, written once when a pool is first seen. */
+  async recordBaseline(poolAddress: string, baseMint: string, m: { found: boolean; liquidityUsd: number | null; priceUsd: number | null; holderCount: number | null; source: string }): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO observations (pool_address, base_mint, checkpoint, due_at, found, liquidity_usd, price_usd, holder_count, source)
+       VALUES ($1,$2,'t0', now(), $3,$4,$5,$6,$7)
+       ON CONFLICT (pool_address, checkpoint) DO NOTHING`,
+      [poolAddress, baseMint, m.found, m.liquidityUsd, m.priceUsd, m.holderCount, m.source],
+    );
+  }
+
+  /** Pools whose named checkpoint has fallen due and has not been taken. */
+  async dueCheckpoints(checkpoint: string, afterMinutes: number, limit: number): Promise<{ poolAddress: string; baseMint: string; dueAt: Date }[]> {
+    const { rows } = await this.pool.query(
+      `SELECT p.pool_address, p.base_mint, p.first_seen + ($2 || ' minutes')::interval AS due_at
+         FROM pools p
+         JOIN observations b ON b.pool_address = p.pool_address AND b.checkpoint = 't0'
+        WHERE p.first_seen + ($2 || ' minutes')::interval <= now()
+          AND NOT EXISTS (
+            SELECT 1 FROM observations o
+             WHERE o.pool_address = p.pool_address AND o.checkpoint = $1
+          )
+        ORDER BY due_at ASC
+        LIMIT $3`,
+      [checkpoint, afterMinutes, limit],
+    );
+    return rows.map((r) => ({ poolAddress: r.pool_address, baseMint: r.base_mint, dueAt: new Date(r.due_at) }));
+  }
+
+  async recordObservation(poolAddress: string, baseMint: string, checkpoint: string, dueAt: Date, m: { found: boolean; liquidityUsd: number | null; priceUsd: number | null; holderCount: number | null; source: string }): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO observations (pool_address, base_mint, checkpoint, due_at, found, liquidity_usd, price_usd, holder_count, source)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+       ON CONFLICT (pool_address, checkpoint) DO NOTHING`,
+      [poolAddress, baseMint, checkpoint, dueAt, m.found, m.liquidityUsd, m.priceUsd, m.holderCount, m.source],
+    );
+  }
+
+  async readingsFor(poolAddress: string): Promise<Reading[]> {
+    const { rows } = await this.pool.query(
+      `SELECT checkpoint, found, liquidity_usd, price_usd FROM observations
+        WHERE pool_address = $1`,
+      [poolAddress],
+    );
+    return rows.map((r) => ({
+      checkpoint: r.checkpoint,
+      found: r.found,
+      liquidityUsd: r.liquidity_usd === null ? null : Number(r.liquidity_usd),
+      priceUsd: r.price_usd === null ? null : Number(r.price_usd),
+    }));
+  }
+
+  /** Pools with a baseline whose label is still open. */
+  async unlabelled(limit: number): Promise<string[]> {
+    const { rows } = await this.pool.query(
+      `SELECT p.pool_address FROM pools p
+         JOIN observations b ON b.pool_address = p.pool_address AND b.checkpoint = 't0'
+         LEFT JOIN outcomes o ON o.pool_address = p.pool_address
+        WHERE o.pool_address IS NULL OR o.label = 'pending'
+        ORDER BY p.first_seen ASC LIMIT $1`,
+      [limit],
+    );
+    return rows.map((r) => r.pool_address);
+  }
+
+  async saveOutcome(poolAddress: string, v: Verdict): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO outcomes (pool_address, label, reason, decided_at, decided_at_checkpoint,
+                             baseline_liquidity_usd, baseline_price_usd,
+                             worst_liquidity_drop_pct, worst_price_drop_pct)
+       VALUES ($1,$2,$3,now(),$4,$5,$6,$7,$8)
+       ON CONFLICT (pool_address) DO UPDATE SET
+         label = EXCLUDED.label, reason = EXCLUDED.reason, decided_at = EXCLUDED.decided_at,
+         decided_at_checkpoint = EXCLUDED.decided_at_checkpoint,
+         worst_liquidity_drop_pct = EXCLUDED.worst_liquidity_drop_pct,
+         worst_price_drop_pct = EXCLUDED.worst_price_drop_pct`,
+      [poolAddress, v.label, v.reason, v.decidedAtCheckpoint, v.baselineLiquidityUsd, v.baselinePriceUsd, v.worstLiquidityDropPct, v.worstPriceDropPct],
+    );
   }
 
   async close(): Promise<void> { await this.pool.end(); }

@@ -43,3 +43,41 @@ CREATE TABLE IF NOT EXISTS briefs (
   pool_count INTEGER NOT NULL,
   body       TEXT NOT NULL
 );
+
+-- ---------------------------------------------------------------------------
+-- Outcome tracking: what actually happened to each pool after we scored it.
+-- ---------------------------------------------------------------------------
+
+-- One row per pool per checkpoint. t0 is written when the pool is first seen;
+-- the rest are filled by the observer once each checkpoint falls due.
+CREATE TABLE IF NOT EXISTS observations (
+  id            BIGSERIAL PRIMARY KEY,
+  pool_address  TEXT NOT NULL REFERENCES pools(pool_address) ON DELETE CASCADE,
+  base_mint     TEXT NOT NULL,
+  checkpoint    TEXT NOT NULL CHECK (checkpoint IN ('t0','t1h','t6h','t24h')),
+  due_at        TIMESTAMPTZ,
+  observed_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  -- false when the data source no longer returns the token at all, which is
+  -- itself an outcome and must not be confused with a zero reading
+  found         BOOLEAN NOT NULL,
+  liquidity_usd DOUBLE PRECISION,
+  price_usd     DOUBLE PRECISION,
+  holder_count  INTEGER,
+  source        TEXT NOT NULL,
+  UNIQUE (pool_address, checkpoint)
+);
+CREATE INDEX IF NOT EXISTS observations_pool ON observations (pool_address, checkpoint);
+
+-- The label the backtest scores against.
+CREATE TABLE IF NOT EXISTS outcomes (
+  pool_address             TEXT PRIMARY KEY REFERENCES pools(pool_address) ON DELETE CASCADE,
+  label                    TEXT NOT NULL CHECK (label IN ('rug','gone','survived','pending')),
+  reason                   TEXT NOT NULL,
+  decided_at               TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at_checkpoint    TEXT,
+  baseline_liquidity_usd   DOUBLE PRECISION,
+  baseline_price_usd       DOUBLE PRECISION,
+  worst_liquidity_drop_pct DOUBLE PRECISION,
+  worst_price_drop_pct     DOUBLE PRECISION
+);
+CREATE INDEX IF NOT EXISTS outcomes_label ON outcomes (label);
