@@ -110,3 +110,13 @@ numbers exist.
 
 A score is a summary of mechanical checks, not a judgement about a project or
 anyone's intent. Thresholds are in the table above; change them to suit.
+
+## Shipping
+
+`scripts/ship.sh "subject"` is the only way changes leave this machine. It is a
+gate, not a report: it refuses to push if a credential pattern appears anywhere
+in the tree or in any commit, if a host address appears in shipped code, if an
+attribution trailer or tool name is in a message or a file, if any commit has an
+unexpected author, or if the typecheck or tests fail.
+
+`scripts/ship.sh --audit-only` runs the checks and stops.

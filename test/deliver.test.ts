@@ -28,7 +28,7 @@ function restore() { globalThis.fetch = original; }
 
 test('a send failure is recorded and never thrown', async () => {
   const { store, calls } = fakeStore([{ id: '1', body: 'hello', attempts: 0 }]);
-  stubFetch(async () => { throw new Error('connect ETIMEDOUT 149.154.166.110:443'); });
+  stubFetch(async () => { throw new Error('connect ETIMEDOUT 192.0.2.1:443'); });
   try {
     const r = await deliverPending(store, '123456:AAAA', '42');
     assert.equal(r.sent, 0);
