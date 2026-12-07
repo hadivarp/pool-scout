@@ -106,13 +106,23 @@ export class Store {
 
   // ---- outcome tracking -------------------------------------------------
 
-  /** Baseline reading, written once when a pool is first seen. */
-  async recordBaseline(poolAddress: string, baseMint: string, m: { found: boolean; liquidityUsd: number | null; priceUsd: number | null; holderCount: number | null; source: string }): Promise<void> {
+  /**
+   * Baseline reading, written once when a pool is first seen.
+   *
+   * Guarded on first_seen so a pool that was already known before outcome
+   * tracking existed cannot pick up a "baseline" taken hours after discovery.
+   * A late baseline would silently understate every later drop measured
+   * against it, which is worse than having no baseline at all.
+   */
+  async recordBaseline(poolAddress: string, baseMint: string, freshWithinMinutes: number, m: { found: boolean; liquidityUsd: number | null; priceUsd: number | null; holderCount: number | null; source: string }): Promise<void> {
     await this.pool.query(
       `INSERT INTO observations (pool_address, base_mint, checkpoint, due_at, found, liquidity_usd, price_usd, holder_count, source)
-       VALUES ($1,$2,'t0', now(), $3,$4,$5,$6,$7)
+       SELECT p.pool_address, $2, 't0', p.first_seen, $4, $5, $6, $7, $8
+         FROM pools p
+        WHERE p.pool_address = $1
+          AND p.first_seen > now() - ($3 || ' minutes')::interval
        ON CONFLICT (pool_address, checkpoint) DO NOTHING`,
-      [poolAddress, baseMint, m.found, m.liquidityUsd, m.priceUsd, m.holderCount, m.source],
+      [poolAddress, baseMint, freshWithinMinutes, m.found, m.liquidityUsd, m.priceUsd, m.holderCount, m.source],
     );
   }
 

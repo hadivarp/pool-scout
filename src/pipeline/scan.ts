@@ -32,7 +32,7 @@ export async function runScan(opts: { persist: boolean } = { persist: true }): P
       await store.upsertPool(pool);
       // t0 is the reading the outcome labels are measured against, so it is
       // written from the same snapshot that was scored, not re-fetched later.
-      await store.recordBaseline(pool.poolAddress, pool.baseMint, {
+      await store.recordBaseline(pool.poolAddress, pool.baseMint, Math.ceil(cfg.scan.intervalSeconds / 60) + 2, {
         found: true,
         liquidityUsd: pool.reserveUsd,
         priceUsd: pool.priceUsd,
