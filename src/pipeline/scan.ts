@@ -33,7 +33,10 @@ export async function runScan(opts: { persist: boolean } = { persist: true }): P
     }
   }
 
-  if (store) await store.close();
+  if (store) {
+    await store.prune(cfg.scan.retentionDays);
+    await store.close();
+  }
   assessments.sort((x, y) => y.score - x.score);
   return { assessments, screened: pools.length, providerId: provider.id, attribution: provider.attribution };
 }

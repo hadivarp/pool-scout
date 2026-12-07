@@ -23,10 +23,11 @@ export const abnormalEarlyTrades: Rule = {
     const tx = ctx.pool.transactions.h1;
     const volume = ctx.pool.volumeUsd.h1 ?? null;
     const reserve = ctx.pool.reserveUsd;
+    const fp = ctx.pool.fieldPaths;
     const ev: Evidence[] = [
-      { source: ctx.pool.rawSource, field: 'attributes.transactions.h1', value: tx, fetchedAt: ctx.pool.fetchedAt },
-      { source: ctx.pool.rawSource, field: 'attributes.volume_usd.h1', value: volume, fetchedAt: ctx.pool.fetchedAt },
-      { source: ctx.pool.rawSource, field: 'attributes.reserve_in_usd', value: reserve, fetchedAt: ctx.pool.fetchedAt },
+      { source: ctx.pool.rawSource, field: fp.transactionsH1 ?? 'transactions.h1', value: tx, fetchedAt: ctx.pool.fetchedAt },
+      { source: ctx.pool.rawSource, field: fp.volumeH1 ?? 'volumeUsd.h1', value: volume, fetchedAt: ctx.pool.fetchedAt },
+      { source: ctx.pool.rawSource, field: fp.reserveUsd ?? 'reserveUsd', value: reserve, fetchedAt: ctx.pool.fetchedAt },
     ];
 
     if (tx === undefined) {

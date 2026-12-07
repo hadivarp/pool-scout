@@ -69,5 +69,18 @@ export class Store {
     }));
   }
 
+  /**
+   * Evidence rows are the bulk of the data and the box is small, so old
+   * assessments are dropped on a fixed window. Cheap enough to run on every
+   * scan: the predicate is on an indexed column and usually matches nothing.
+   */
+  async prune(retentionDays: number): Promise<number> {
+    const { rowCount } = await this.pool.query(
+      `DELETE FROM assessments WHERE assessed_at < now() - ($1 || ' days')::interval`,
+      [retentionDays],
+    );
+    return rowCount ?? 0;
+  }
+
   async close(): Promise<void> { await this.pool.end(); }
 }

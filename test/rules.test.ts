@@ -23,6 +23,7 @@ function pool(over: Partial<PoolSnapshot> = {}): PoolSnapshot {
     priceChangePct: { h1: 1 },
     fetchedAt: NOW.toISOString(),
     rawSource: 'coingecko:/networks/solana/new_pools',
+    fieldPaths: { reserveUsd: 'attributes.reserve_in_usd', transactionsH1: 'attributes.transactions.h1', volumeH1: 'attributes.volume_usd.h1' },
     ...over,
   };
 }
@@ -119,4 +120,13 @@ test('every triggered finding carries evidence', () => {
   }
   assert.ok(a.score > 0);
   assert.equal(a.verdict, 'avoid');
+});
+
+test('evidence cites the path the provider actually used', () => {
+  const jup = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: 100, fieldPaths: { reserveUsd: 'liquidity' }, rawSource: 'jupiter:/tokens/v2/search' }) }));
+  assert.equal(jup.evidence[0]?.field, 'liquidity');
+  assert.match(jup.test, /^liquidity 100 </);
+
+  const cg = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: 100 }) }));
+  assert.equal(cg.evidence[0]?.field, 'attributes.reserve_in_usd');
 });

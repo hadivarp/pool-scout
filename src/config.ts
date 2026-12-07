@@ -8,7 +8,7 @@ export interface Config {
   solanaRpcUrl: string;
   databaseUrl: string;
   telegram: { botToken: string | undefined; chatId: string | undefined };
-  scan: { intervalSeconds: number; maxPoolsPerScan: number; briefCronUtc: string };
+  scan: { intervalSeconds: number; maxPoolsPerScan: number; briefCronUtc: string; retentionDays: number };
 }
 
 /**
@@ -57,6 +57,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       intervalSeconds: int('SCAN_INTERVAL_SECONDS', 300),
       maxPoolsPerScan: int('MAX_POOLS_PER_SCAN', 20),
       briefCronUtc: env.BRIEF_CRON_UTC ?? '08:00',
+      retentionDays: int('RETENTION_DAYS', 14),
     },
   };
 }

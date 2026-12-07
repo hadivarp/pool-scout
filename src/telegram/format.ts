@@ -2,6 +2,12 @@ import type { Assessment } from '../rules/engine.ts';
 
 const MARK: Record<string, string> = { clear: '🟢', watch: '🟡', risky: '🟠', avoid: '🔴' };
 
+function renderValue(v: unknown): string {
+  if (v === null || v === undefined) return String(v);
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+
 function esc(s: string): string {
   return s.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c] ?? c);
 }
@@ -17,7 +23,7 @@ export function formatAssessment(a: Assessment): string {
     for (const f of fired) {
       lines.push(`• <b>${esc(f.title)}</b> (+${f.score}) — ${esc(f.explanation)}`);
       for (const e of f.evidence.slice(0, 2)) {
-        lines.push(`   ↳ <code>${esc(e.field)}</code> = <code>${esc(String(e.value))}</code> · ${esc(e.source)}`);
+        lines.push(`   ↳ <code>${esc(e.field)}</code> = <code>${esc(renderValue(e.value))}</code> · ${esc(e.source)}`);
       }
     }
   }

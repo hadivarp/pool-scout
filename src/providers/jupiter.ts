@@ -78,6 +78,12 @@ export class JupiterProvider implements PoolDataProvider {
         priceChangePct: {},
         fetchedAt: seenAt,
         rawSource: source,
+        fieldPaths: {
+          reserveUsd: 'liquidity',
+          transactionsH1: 'stats1h',
+          volumeH1: 'stats1h.buyVolume+sellVolume',
+          fdvUsd: 'fdv',
+        },
       });
 
       if (t.holderCount !== undefined || t.audit?.devBalancePercentage !== undefined) {

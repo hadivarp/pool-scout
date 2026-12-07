@@ -49,6 +49,12 @@ export interface PoolSnapshot {
   priceChangePct: Record<string, number | null>;
   fetchedAt: string;
   rawSource: string;
+  /**
+   * What the source called each value, keyed by the snapshot's own property
+   * name. Providers differ, so a finding must cite the path its provider used
+   * rather than a path borrowed from another API.
+   */
+  fieldPaths: Record<string, string>;
 }
 
 export interface MintFacts {

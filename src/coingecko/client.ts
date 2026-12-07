@@ -53,6 +53,12 @@ export class CoingeckoClient {
         priceChangePct: mapRecord(a.price_change_percentage as Record<string, unknown>),
         fetchedAt,
         rawSource: source,
+        fieldPaths: {
+          reserveUsd: 'attributes.reserve_in_usd',
+          transactionsH1: 'attributes.transactions.h1',
+          volumeH1: 'attributes.volume_usd.h1',
+          fdvUsd: 'attributes.fdv_usd',
+        },
       } satisfies PoolSnapshot;
     });
   }
