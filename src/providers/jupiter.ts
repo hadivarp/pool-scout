@@ -69,11 +69,11 @@ export class JupiterProvider implements PoolDataProvider {
           h1: s === undefined ? undefined : {
             buys: s.numBuys ?? 0,
             sells: s.numSells ?? 0,
-            // numTraders is a distinct-wallet count, which is what the churn
-            // check wants; splitting it across buyers/sellers keeps the shared
-            // rule shape without double counting.
-            buyers: s.numTraders ?? 0,
-            sellers: 0,
+            // Jupiter reports one distinct-wallet count and no side split
+            // (stats1h carries numTraders and numNetBuyers, never numSellers),
+            // so an absent value is passed through as unknown rather than as
+            // a zero the rules would read as a measurement.
+            traders: s.numTraders ?? null,
           },
         },
         priceChangePct: {},

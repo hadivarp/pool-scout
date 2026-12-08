@@ -46,7 +46,16 @@ export interface PoolSnapshot {
   priceUsd: number | null;
   fdvUsd: number | null;
   volumeUsd: Record<string, number | null>;
-  transactions: Record<string, { buys: number; sells: number; buyers: number; sellers: number } | undefined>;
+  /**
+   * Per-window trade counts. `traders` is the count of DISTINCT wallets, which
+   * is what the churn check needs; it is null when the source does not report
+   * one. It is deliberately not modelled as buyers + sellers: Jupiter reports
+   * a single `numTraders` and no side split, and an earlier shape stored that
+   * total in `buyers` with a hard zero in `sellers`, which published evidence
+   * reading "35 sells, 0 sellers" and could have double counted the moment any
+   * source filled both sides.
+   */
+  transactions: Record<string, { buys: number; sells: number; traders: number | null } | undefined>;
   priceChangePct: Record<string, number | null>;
   fetchedAt: string;
   rawSource: string;

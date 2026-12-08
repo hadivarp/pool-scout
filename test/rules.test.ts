@@ -26,7 +26,7 @@ function pool(over: Partial<PoolSnapshot> = {}): PoolSnapshot {
     priceUsd: 0.5,
     fdvUsd: 100_000,
     volumeUsd: { h1: 1_000 },
-    transactions: { h1: { buys: 10, sells: 8, buyers: 9, sellers: 8 } },
+    transactions: { h1: { buys: 10, sells: 8, traders: 17 } },
     priceChangePct: { h1: 1 },
     fetchedAt: NOW.toISOString(),
     rawSource: 'coingecko:/networks/solana/new_pools',
@@ -105,16 +105,16 @@ test('thin liquidity scales with how far below the floor it sits', () => {
 });
 
 test('too few trades is unevaluated, not a pass', () => {
-  const f = abnormalEarlyTrades.evaluate(ctx({ pool: pool({ transactions: { h1: { buys: 2, sells: 1, buyers: 2, sellers: 1 } } }) }));
+  const f = abnormalEarlyTrades.evaluate(ctx({ pool: pool({ transactions: { h1: { buys: 2, sells: 1, traders: 3 } } }) }));
   assert.equal(f.evaluated, false);
   assert.equal(f.triggered, false);
   assert.match(f.explanation, /too few/);
 });
 
 test('churn across few wallets triggers with the counts in the test string', () => {
-  const f = abnormalEarlyTrades.evaluate(ctx({ pool: pool({ transactions: { h1: { buys: 30, sells: 30, buyers: 3, sellers: 3 } } }) }));
+  const f = abnormalEarlyTrades.evaluate(ctx({ pool: pool({ transactions: { h1: { buys: 30, sells: 30, traders: 6 } } }) }));
   assert.equal(f.triggered, true);
-  assert.match(f.test, /60 trades across 6 wallet slots/);
+  assert.match(f.test, /60 trades across 6 distinct wallets/);
 });
 
 test('verdict bands', () => {
@@ -136,7 +136,7 @@ test('every triggered finding carries evidence', () => {
 test('evidence cites the path the provider actually used', () => {
   const jup = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: 100, fieldPaths: { reserveUsd: 'liquidity' }, rawSource: 'jupiter:/tokens/v2/search' }) }));
   assert.equal(jup.evidence[0]?.field, 'liquidity');
-  assert.match(jup.test, /^liquidity 100 </);
+  assert.match(jup.test, /^liquidity \$100\.00 </);
 
   const cg = thinLiquidity.evaluate(ctx({ pool: pool({ reserveUsd: 100 }) }));
   assert.equal(cg.evidence[0]?.field, 'attributes.reserve_in_usd');
@@ -203,4 +203,50 @@ test('dev holdings is reported separately from top-holder share', () => {
   // and the holder-concentration rule must not borrow it
   const hc = holderConcentration.evaluate(ctx({ holders: { mint: 'm', topHolderPct: null, top10Pct: null, holderCount: 9, fetchedAt: NOW.toISOString(), rawSource: 'jupiter' } }));
   assert.equal(hc.evaluated, false);
+});
+
+// --- distinct-trader count: unknown must never read as "nobody traded" -------
+
+test('an absent trader count makes the churn half unknown, not a pass on zero wallets', () => {
+  // The old shape stored Jupiter's numTraders in `buyers` with a hard zero in
+  // `sellers`; when numTraders was missing the rule saw 0 wallets and quietly
+  // passed. A missing input is a gap, never a clean result.
+  const f = abnormalEarlyTrades.evaluate(ctx({
+    pool: pool({ transactions: { h1: { buys: 20, sells: 15, traders: null } }, volumeUsd: { h1: null }, reserveUsd: null }),
+  }));
+  assert.equal(f.evaluated, false);
+  assert.match(f.test, /neither a usable distinct-trader count nor a reserve/);
+});
+
+test('an absent trader count still lets the turnover half be judged, and says so', () => {
+  const f = abnormalEarlyTrades.evaluate(ctx({
+    pool: pool({ transactions: { h1: { buys: 20, sells: 15, traders: null } }, volumeUsd: { h1: 4000 }, reserveUsd: 100 }),
+  }));
+  assert.equal(f.evaluated, true);
+  assert.equal(f.triggered, true);
+  assert.match(f.explanation, /churn half could not be judged/);
+  // scored on the turnover half alone, not the full weight
+  assert.equal(f.score, 6);
+});
+
+test('more wallets than trades is impossible, so the count is treated as unknown', () => {
+  const f = abnormalEarlyTrades.evaluate(ctx({
+    pool: pool({ transactions: { h1: { buys: 5, sells: 5, traders: 99 } }, volumeUsd: { h1: null }, reserveUsd: null }),
+  }));
+  assert.equal(f.evaluated, false);
+});
+
+test('a zero trader count against real trades is implausible and treated as unknown', () => {
+  const f = abnormalEarlyTrades.evaluate(ctx({
+    pool: pool({ transactions: { h1: { buys: 18, sells: 17, traders: 0 } }, volumeUsd: { h1: null }, reserveUsd: null }),
+  }));
+  assert.equal(f.evaluated, false);
+});
+
+test('money in the test string is formatted, never a raw float', () => {
+  const f = abnormalEarlyTrades.evaluate(ctx({
+    pool: pool({ transactions: { h1: { buys: 20, sells: 15, traders: 30 } }, volumeUsd: { h1: 375.51294575161563 }, reserveUsd: 102.2271 }),
+  }));
+  assert.match(f.test, /\$375\.51 is 3\.7x the \$102\.23 reserve/);
+  assert.doesNotMatch(f.test, /375\.51294/);
 });
