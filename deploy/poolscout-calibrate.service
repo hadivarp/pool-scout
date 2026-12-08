@@ -1,0 +1,34 @@
+[Unit]
+Description=Pool Scout - calibrate the rules once the t24h sample is large enough
+Documentation=file:/opt/poolscout/app/docs/BACKTEST.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+# This is how the job disables itself. The result file is written in one
+# atomic move at the end of a successful run, so its presence means the
+# calibration was taken and this unit is skipped from then on.
+ConditionPathExists=!/opt/poolscout/calibration.txt
+
+[Service]
+Type=oneshot
+User=poolscout
+Group=poolscout
+WorkingDirectory=/opt/poolscout/app
+EnvironmentFile=/opt/poolscout/app/.env
+EnvironmentFile=/opt/poolscout/publish.env
+ExecStart=/opt/poolscout/app/scripts/calibrate-when-ready.sh
+TimeoutStartSec=300
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/poolscout
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
