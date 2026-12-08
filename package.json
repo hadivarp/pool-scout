@@ -18,7 +18,9 @@
     "scan:dist": "node dist/pipeline/scan.js",
     "migrate:dist": "node dist/db/migrate.js",
     "observe": "node --experimental-strip-types --env-file=.env src/pipeline/observe.ts",
-    "observe:dist": "node dist/pipeline/observe.js"
+    "calibrate": "node --experimental-strip-types --env-file=.env src/outcomes/calibrate.ts",
+    "observe:dist": "node dist/pipeline/observe.js",
+    "calibrate:dist": "node dist/outcomes/calibrate.js"
   },
   "dependencies": {
     "pg": "^8.13.1"
