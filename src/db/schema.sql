@@ -94,3 +94,18 @@ ALTER TABLE briefs ADD COLUMN IF NOT EXISTS created_at      TIMESTAMPTZ NOT NULL
 ALTER TABLE briefs ALTER COLUMN sent_at DROP NOT NULL;
 ALTER TABLE briefs ALTER COLUMN sent_at DROP DEFAULT;
 CREATE INDEX IF NOT EXISTS briefs_pending ON briefs (status, created_at) WHERE status = 'pending';
+
+-- Top-holder shares are an indexed RPC read: expensive, rate-limited, and
+-- unchanged minute to minute on a token this young. Cached per mint so a
+-- re-scan of the same pool costs nothing, since each scan is its own process
+-- and an in-memory cache would not survive it.
+CREATE TABLE IF NOT EXISTS holder_snapshots (
+  mint              TEXT PRIMARY KEY,
+  top_holder_pct    DOUBLE PRECISION,
+  top10_pct         DOUBLE PRECISION,
+  program_owned_pct DOUBLE PRECISION,
+  holder_count      INTEGER,
+  source            TEXT NOT NULL,
+  fetched_at        TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS holder_snapshots_fetched ON holder_snapshots (fetched_at);

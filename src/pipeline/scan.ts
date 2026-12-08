@@ -1,5 +1,5 @@
 import { loadConfig } from '../config.ts';
-import { SolanaRpc } from '../solana/rpc.ts';
+import { RpcMethodUnavailable, SolanaRpc } from '../solana/rpc.ts';
 import { assess, type Assessment } from '../rules/engine.ts';
 import { Store } from '../db/index.ts';
 import { makeProvider } from '../providers/index.ts';
@@ -9,21 +9,44 @@ export interface ScanResult { assessments: Assessment[]; screened: number; store
 export async function runScan(opts: { persist: boolean } = { persist: true }): Promise<ScanResult> {
   const cfg = loadConfig();
   const provider = makeProvider(cfg);
-  const rpc = new SolanaRpc(cfg.solanaRpcUrl);
+  const rpc = new SolanaRpc(cfg.solanaRpcUrl, { indexedUrl: cfg.solanaIndexedRpcUrl, maxRps: cfg.solanaMaxRps });
   const store = opts.persist && cfg.databaseUrl ? new Store(cfg.databaseUrl) : null;
 
   const { pools, holders, dev } = await provider.newPools(cfg.scan.maxPoolsPerScan);
   const assessments: Assessment[] = [];
   let stored = 0;
+  // One refusal means the endpoint does not serve indexed methods at all, so
+  // the remaining pools in this scan skip the attempt rather than spend a
+  // round trip each to be told the same thing.
+  let indexedRpcUsable = true;
 
   for (const pool of pools) {
     // Authorities always come from chain, whichever provider found the pool.
     // A failure on one pool must not sink the scan; it becomes missing data.
     const mint = await rpc.mintFacts(pool.baseMint).catch(() => null);
+
+    // The provider's own holder share is preferred when it has one. Jupiter
+    // does not, which is why this rule sat unevaluated on 94 of 95 pools.
+    let holderFacts = holders.get(pool.baseMint) ?? null;
+    if (holderFacts?.topHolderPct == null && mint !== null) {
+      holderFacts = (store === null ? null : await store.cachedHolders(pool.baseMint, cfg.holderCacheMinutes).catch(() => null)) ?? holderFacts;
+      if (holderFacts?.topHolderPct == null && indexedRpcUsable) {
+        try {
+          const fresh = await rpc.holderFacts(pool.baseMint, mint.supply);
+          if (fresh !== null) {
+            holderFacts = fresh;
+            if (store) await store.saveHolders(fresh).catch(() => undefined);
+          }
+        } catch (err) {
+          if (err instanceof RpcMethodUnavailable) indexedRpcUsable = false;
+        }
+      }
+    }
+
     const a = assess({
       pool,
       mint,
-      holders: holders.get(pool.baseMint) ?? null,
+      holders: holderFacts,
       dev: dev.get(pool.baseMint) ?? null,
       now: new Date(),
     });

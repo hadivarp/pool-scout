@@ -6,9 +6,16 @@ export interface Config {
   provider: ProviderId;
   coingecko: { tier: CoingeckoTier; apiKey: string | undefined; baseUrl: string; headerName: string | undefined };
   solanaRpcUrl: string;
+  /** endpoint for indexed methods (getTokenLargestAccounts); every provider gates these separately */
+  solanaIndexedRpcUrl: string;
+  solanaMaxRps: number;
+  /** how long a per-mint holder reading stays usable before it is re-fetched */
+  holderCacheMinutes: number;
   databaseUrl: string;
   telegram: { botToken: string | undefined; chatId: string | undefined };
   scan: { intervalSeconds: number; maxPoolsPerScan: number; briefCronUtc: string; retentionDays: number };
+  /** the read-only public view; loopback by default so exposing it is deliberate */
+  web: { host: string; port: number };
 }
 
 /**
@@ -51,6 +58,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     provider,
     coingecko: { tier, apiKey: env.COINGECKO_API_KEY, ...resolveTier(tier) },
     solanaRpcUrl: env.SOLANA_RPC_URL ?? 'https://api.mainnet-beta.solana.com',
+    solanaIndexedRpcUrl: env.SOLANA_INDEXED_RPC_URL ?? env.SOLANA_RPC_URL ?? 'https://api.mainnet-beta.solana.com',
+    solanaMaxRps: int('SOLANA_MAX_RPS', 8),
+    holderCacheMinutes: int('HOLDER_CACHE_MINUTES', 360),
     databaseUrl: env.DATABASE_URL ?? '',
     telegram: { botToken: env.TELEGRAM_BOT_TOKEN, chatId: env.TELEGRAM_CHAT_ID },
     scan: {
@@ -59,5 +69,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       briefCronUtc: env.BRIEF_CRON_UTC ?? '08:00',
       retentionDays: int('RETENTION_DAYS', 14),
     },
+    web: { host: env.WEB_HOST ?? '127.0.0.1', port: int('WEB_PORT', 8080) },
   };
 }

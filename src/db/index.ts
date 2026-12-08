@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Assessment } from '../rules/engine.ts';
 import type { Reading, Verdict } from '../outcomes/label.ts';
+import type { HolderFacts } from '../rules/types.ts';
+import type { ScoredPool } from '../web/view.ts';
 import type { PoolSnapshot } from '../rules/types.ts';
 
 export class Store {
@@ -218,6 +220,39 @@ export class Store {
   }
 
   /** Pools with a baseline whose label is still open. */
+  /** A cached holder reading, or null when there is none fresh enough to use. */
+  async cachedHolders(mint: string, ttlMinutes: number): Promise<HolderFacts | null> {
+    const { rows } = await this.pool.query(
+      `SELECT mint, top_holder_pct, top10_pct, program_owned_pct, holder_count, source, fetched_at
+         FROM holder_snapshots
+        WHERE mint = $1 AND fetched_at > now() - ($2 || ' minutes')::interval`,
+      [mint, ttlMinutes],
+    );
+    const r = rows[0];
+    if (r === undefined) return null;
+    return {
+      mint: r.mint,
+      topHolderPct: r.top_holder_pct,
+      top10Pct: r.top10_pct,
+      programOwnedPct: r.program_owned_pct,
+      holderCount: r.holder_count,
+      fetchedAt: new Date(r.fetched_at).toISOString(),
+      rawSource: r.source,
+    };
+  }
+
+  async saveHolders(h: HolderFacts): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO holder_snapshots (mint, top_holder_pct, top10_pct, program_owned_pct, holder_count, source, fetched_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)
+       ON CONFLICT (mint) DO UPDATE SET
+         top_holder_pct = EXCLUDED.top_holder_pct, top10_pct = EXCLUDED.top10_pct,
+         program_owned_pct = EXCLUDED.program_owned_pct, holder_count = EXCLUDED.holder_count,
+         source = EXCLUDED.source, fetched_at = EXCLUDED.fetched_at`,
+      [h.mint, h.topHolderPct, h.top10Pct, h.programOwnedPct ?? null, h.holderCount, h.rawSource, h.fetchedAt],
+    );
+  }
+
   async unlabelled(limit: number): Promise<string[]> {
     const { rows } = await this.pool.query(
       `SELECT p.pool_address FROM pools p
@@ -243,6 +278,61 @@ export class Store {
          worst_price_drop_pct = EXCLUDED.worst_price_drop_pct`,
       [poolAddress, v.label, v.reason, v.decidedAtCheckpoint, v.baselineLiquidityUsd, v.baselinePriceUsd, v.worstLiquidityDropPct, v.worstPriceDropPct],
     );
+  }
+
+  /** Read-only views for the public page. Nothing here writes. */
+  async recentBriefs(limit: number): Promise<{ id: string; createdAt: string; sentAt: string | null; status: string; poolCount: number; body: string }[]> {
+    const { rows } = await this.pool.query(
+      `SELECT id::text, created_at, sent_at, status, pool_count, body
+         FROM briefs ORDER BY created_at DESC LIMIT $1`,
+      [limit],
+    );
+    return rows.map((r) => ({
+      id: r.id,
+      createdAt: new Date(r.created_at).toISOString(),
+      sentAt: r.sent_at === null ? null : new Date(r.sent_at).toISOString(),
+      status: r.status,
+      poolCount: r.pool_count,
+      body: r.body,
+    }));
+  }
+
+  async recentScored(limit: number): Promise<ScoredPool[]> {
+    const { rows } = await this.pool.query(
+      `SELECT a.id, a.pool_address, p.name, a.score, a.verdict, a.coverage, a.assessed_at,
+              o.label AS outcome_label
+         FROM assessments a
+         JOIN pools p USING (pool_address)
+         LEFT JOIN outcomes o ON o.pool_address = a.pool_address
+        ORDER BY a.assessed_at DESC LIMIT $1`,
+      [limit],
+    );
+    if (rows.length === 0) return [];
+    const { rows: findingRows } = await this.pool.query(
+      `SELECT assessment_id, rule_id, evaluated, triggered, score, severity, test, explanation, evidence
+         FROM findings WHERE assessment_id = ANY($1::bigint[]) ORDER BY triggered DESC, score DESC`,
+      [rows.map((r) => r.id)],
+    );
+    const byAssessment = new Map<string, ScoredPool['findings']>();
+    for (const f of findingRows) {
+      const list = byAssessment.get(String(f.assessment_id)) ?? [];
+      list.push({
+        ruleId: f.rule_id, evaluated: f.evaluated, triggered: f.triggered, score: f.score,
+        severity: f.severity, test: f.test, explanation: f.explanation,
+        evidence: f.evidence as { source: string; field: string; value: unknown; fetchedAt: string }[],
+      });
+      byAssessment.set(String(f.assessment_id), list);
+    }
+    return rows.map((r) => ({
+      poolAddress: r.pool_address,
+      name: r.name,
+      score: r.score,
+      verdict: r.verdict,
+      coverage: r.coverage,
+      assessedAt: new Date(r.assessed_at).toISOString(),
+      outcomeLabel: r.outcome_label ?? null,
+      findings: byAssessment.get(String(r.id)) ?? [],
+    }));
   }
 
   async close(): Promise<void> { await this.pool.end(); }

@@ -77,6 +77,13 @@ export interface HolderFacts {
   /** share held by the single largest wallet; null when the source has no such field */
   topHolderPct: number | null;
   top10Pct: number | null;
+  /**
+   * Share sitting in program-controlled accounts — a pool vault, a bonding
+   * curve, an escrow — and therefore excluded from the wallet shares above.
+   * Absent when the source reports holder shares without saying what they
+   * include, which is most aggregators.
+   */
+  programOwnedPct?: number | null;
   holderCount: number | null;
   fetchedAt: string;
   rawSource: string;

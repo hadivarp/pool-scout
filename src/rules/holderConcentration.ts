@@ -15,6 +15,13 @@ export const holderConcentration: Rule = {
     const pct = ctx.holders.topHolderPct;
     const path = 'topHolderPct';
     const ev = [{ source: ctx.holders.rawSource, field: path, value: pct, fetchedAt: ctx.holders.fetchedAt }];
+    // Cited whenever the source knows it: without it, a reader cannot tell a
+    // wallet that holds 5% of a token whose supply is still in the curve from
+    // one that holds 5% of a fully circulating supply.
+    const excluded = ctx.holders.programOwnedPct;
+    if (excluded !== undefined && excluded !== null) {
+      ev.push({ source: ctx.holders.rawSource, field: 'programOwnedPct', value: excluded, fetchedAt: ctx.holders.fetchedAt });
+    }
     if (pct <= TOP_HOLDER_PCT_LIMIT) {
       return passed(this, `${path} ${pct} <= ${TOP_HOLDER_PCT_LIMIT}`, `Largest wallet holds ${pct}% of supply, within the ${TOP_HOLDER_PCT_LIMIT}% limit.`, ev);
     }
