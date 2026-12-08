@@ -38,6 +38,58 @@ them is to sit silent and fire loudly on the outlier. They should stay heavy
 and stay quiet. The problem is the rules that are supposed to carry the
 everyday signal.
 
+## Data defect found and fixed, 8 Dec — `abnormal_early_trades` trade counts
+
+Spotted from the published page: every pool showed `"sellers":0` beside
+`"sells":35` or worse. Impossible on its face, so it was investigated before
+anything was tuned.
+
+**What it actually was.** Jupiter's `stats1h` reports `numTraders` — one count
+of distinct wallets — plus `numNetBuyers`, and *no* buyer/seller split; there
+is no `numSellers` field in the response. The provider was storing `numTraders`
+in `buyers` and a hard `0` in `sellers`, so `buyers + sellers` summed to the
+correct distinct-wallet count by cancellation.
+
+**So the ratio was not inflated.** The churn check divides trades by that sum,
+and the sum was right. The first hypothesis — that a zero `sellers` was
+inflating trades-per-wallet across the board — does not survive contact with
+the arithmetic. What the shape did cause was real but narrower:
+
+- it published evidence that cannot be reconciled by a reader, which for a
+  project whose whole claim is "every score cites the field behind it" is a
+  defect in the deliverable even when the number is right;
+- it would have double counted the moment any source filled both sides;
+- and when `numTraders` was *absent*, `buyers` fell to 0, the churn half was
+  skipped silently, and the rule could still record a **pass** — a missing
+  input reading as a clean result, which is the one thing this project says it
+  never does.
+
+**The fix.** `transactions` now carries `traders: number | null` and no fake
+side split. A count that is absent, zero against real trades, or larger than
+the number of trades is treated as unknown, not as zero. If neither the trader
+count nor the reserve is usable the rule reports itself not evaluated; if only
+one half can be judged it is judged and the gap is stated in the explanation.
+Five tests cover those cases.
+
+**What it means for the backtest.** Measured over the 4,706 stored findings
+that carry trade counts:
+
+| | n | share |
+|---|---:|---:|
+| unaffected — identical under old and new logic | 4,522 | 96.1% |
+| trader count absent | 162 | 3.4% |
+| trader count larger than the trade count | 22 | 0.5% |
+| of the absent, recorded as an evaluated **pass** | 11 | 0.2% |
+
+So `abnormal_early_trades` numbers in the calibration below **can be read**,
+with two caveats stated plainly: they were computed from first assessments
+taken under the old handling, and 184 of 4,706 of its rows (3.9%) would be
+classified differently today — 11 of them moving from "pass" to "not
+evaluated". The fix changes scans from 8 Dec onward; it does not rewrite the
+stored findings the backtest scores against, and they were deliberately not
+back-edited, because re-deriving a past finding from today's code would break
+the one guarantee the evidence trail exists to give.
+
 ## What to change (before the 10 Dec backtest)
 
 1. **Make the everyday thresholds relative, not absolute.** Score a pool's
