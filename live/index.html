@@ -45,19 +45,1145 @@
   <h1>Every score on this page cites the field that produced it.</h1>
   <p>Pool Scout screens newly created Solana liquidity pools against a fixed rule set and briefs the
   result. A rule that could not run is shown as not evaluated, never as a pass.</p>
-  <p class="note">Generated 2026-12-08T08:39:31.983Z · Token and liquidity data from Jupiter — https://jup.ag</p>
+  <p class="note">Generated 2026-12-08T08:44:31.991Z · Token and liquidity data from Jupiter — https://jup.ag</p>
 </header>
 
 <section class="section"><div class="wrap"><div class="col col--set">
   <h2>Latest scored pools</h2>
   <article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">Piggy Pugg (Piggy Puggy)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>Bhcg…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">24</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">18 trades across 4 distinct wallets (4.5 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 10 buys / 8 sells / 4 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $92.68 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $2,576.74 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 4 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2576.7370676657374 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,576.74 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+7</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.35 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 7 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">PussPuss (CaptainPussPuss)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>FY4y…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">43</strong> ·
+      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 248.93660123393718 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $248.94 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+14</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 55 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 55 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = BAWk9HBUFHAJnNcNukj2LpAftZY42ALK1qCXZ7BHgGEm <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+11</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">51 trades across 2 distinct wallets (25.5 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 18 buys / 33 sells / 2 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $167.80 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $248.94 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 2 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">Angel (Angel)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>CJdv…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">30</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 2784 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 2,784 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2291.4874520907065 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,291.49 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 7 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 7 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+7</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 102, wallets 45</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">Mayhem (Mayhem)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>5Kht…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">16</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 3 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2589.676679550026 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,589.68 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+7</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.00 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 6 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 7 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">LIANG (Justice for Liang Jie Cai)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>CViq…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">8</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2866.1585017082534 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,866.16 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+6</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 23 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 23 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+1</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 11.09 &gt; 10</span>
+        <ul class="ev"><li><span class="mono">audit.devBalancePercentage</span> = 11.1 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 8FHRaAF4Cffr4t5sHYBzLZPisd1gir5mx1y62sA4h34B <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+1</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 68, wallets 33</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">SATOESHI (Satoeshi)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>4YiX…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">30</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      67% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 177 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 177 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 4QRVEqwkJ32J8DxtB56ZKn4seBykpsYRgBf9rXsAqG65 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 1 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 1 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 3302.416190075391 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $3,302.42 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+5</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 6 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">XPDOG (Xiaopang)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>65pV…UHBp</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">34</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 98 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 98 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 9cbXAXXXnZbG3pVWgApsgXTPm6J2roQjiWgYnwbA4Q8k <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1803.2665402478415 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,803.27 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 2 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 1.41 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 1 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">¥¥¥¥ (¥¥¥¥)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>6saN…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">44</strong> ·
+      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 2354 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 2,354 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1453.037867769124 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,453.04 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+11</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">69 trades across 7 distinct wallets (9.9 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 41 buys / 28 sells / 7 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $340.90 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $1,453.04 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 3 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 1.90 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">Buffett (Warren Edward Buffett)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>4dTD…Xkxn</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">9</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 42 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 42 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 7sR4fsgGtpdquWxqHdNzyPxHjNzZifCvocY3NpBU82Q6 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 4907.852963599851 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $4,907.85 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+0</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 33 &gt;= 25</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 31, wallets 27</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">mmrich (makemerich)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>3XAT…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">37</strong> ·
+      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 564.8612926718547 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $564.86 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+13</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 3 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">25 trades across 3 distinct wallets (8.3 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 11 buys / 14 sells / 3 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $36.58 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $564.86 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 27 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 27 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = Cp48ZtN8irvJL4BgAbtirHcxfkhyj9xCuZGeUxMb9jfX <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+6</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.43 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">1212 (National Jacky Liang Day)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>355R…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">32</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 72 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 72 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 8R5vzq42WyikSe5aeNS925zG3NDYQUunyamZjbytezug <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+13</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1785.4711467585537 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,785.47 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 2 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.36 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 1 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">GT$$$$$AA (GTAAAA66666666666666666)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>957A…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">32</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 2481 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 2,481 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 3tyLyij7ijTshnFYg4HbcgoYQfFMzh59CJSG511yexHj <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">108 trades across 6 distinct wallets (18.0 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 92 buys / 16 sells / 6 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $630.11 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $8,824.34 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 4 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 8824.340721485038 &gt;= 5000</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 1.09 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">JALAPINU (JALAPINU)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>7xs4…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">18</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1797.2382963644554 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,797.24 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 4 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.35 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 3 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 3 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">DOGB (Dog Boy)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>CLBs…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">28</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 48 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 48 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = EKZaaoKLCdNaqDfxywChsmh6pRusgC6pbgP9TZcAwVny <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1794.7247200002225 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,794.72 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 5 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 5 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 0.12 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — only 6 trades in the first hour, too few to judge the pattern (need 8)</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">SATBLOCK (Satblock)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>DJ6k…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">12</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2269.957102477988 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,269.96 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 15 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 15 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+4</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 2.59 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 47, wallets 22</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">deadbro (deadbro)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>3pxY…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">15</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2164.3058931867354 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,164.31 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 10 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 10 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+6</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 3.43 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 25, wallets 17</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">mayhem (mayhem)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>6aje…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">32</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1207 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 1,207 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = CS3EREmMkPMsCswoxjt2oYE41SYhg4t1L6A1TahRRBTy <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+15</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 1904.4554119504312 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $1,904.46 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 4 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 3.49 &lt;= 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 8, wallets 3</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">PLUMBER (The Plumber)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>FZcP…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">21</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
+      78% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 5 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 5 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 35 &gt;= 10</span>
+        <ul class="ev"><li><span class="mono">audit.devMints</span> = 35 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 75B7wWr18xnJm8tk8wmvdiAkUpqP9QNZGCQmnfnhgZBs <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+8</td>
+    </tr><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 3486.639966303901 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $3,486.64 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+5</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 13, wallets 7</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">PLUMBER (The Plumber)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>4Wvj…RRbb</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">10</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
+      56% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 1 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 1 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+10</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Thin liquidity</span>
+        <span class="rule-test quiet">not evaluated — pool reserve was not reported by the data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td><span class="quiet">Deployer holds a large share</span>
+        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td><span class="quiet">Abnormal early trades</span>
+        <span class="rule-test quiet">not evaluated — no first-hour trade counts reported by the data source</span></td>
+      <td class="n quiet">—</td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <h3 style="margin-bottom:6px">GTAVI (Official Grand Theft Auto VI)</h3>
+    <p class="note" style="margin-bottom:14px">
+      <code>5hwS…pump</code> ·
+      score <strong style="font-variant-numeric:tabular-nums">12</strong> ·
+      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
+      89% of rules ran ·
+      3m ago
+    </p>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
+      <tbody><tr>
+      <td>Thin liquidity
+        <span class="rule-test">liquidity 2097.5682281859526 &lt; 5000</span>
+        <ul class="ev"><li><span class="mono">liquidity</span> = $2,097.57 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
+      <td>Few holders
+        <span class="rule-test">holderCount 20 &lt; 25</span>
+        <ul class="ev"><li><span class="mono">holderCount</span> = 20 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+2</td>
+    </tr><tr>
+      <td>Deployer holds a large share
+        <span class="rule-test">audit.devBalancePercentage 14.87 &gt; 10</span>
+        <ul class="ev"><li><span class="mono">audit.devBalancePercentage</span> = 14.9 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 9Sb42hvhA1xHEPLBzpJNjqfhZDBSr1NYaq8WNgSvHuLa <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+1</td>
+    </tr><tr>
+      <td><span class="quiet">Supply concentrated in one wallet</span>
+        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
+      <td class="n quiet">—</td>
+    </tr><tr>
+      <td>Mint authority still live
+        <span class="rule-test">mintAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Freeze authority still live
+        <span class="rule-test">freezeAuthority === null</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Risky token extension
+        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Serial deployer
+        <span class="rule-test">audit.devMints 1 &lt; 10</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">trades 20, wallets 18</span>
+        </td>
+      <td class="n"><span class="quiet">—</span></td>
+    </tr></tbody>
+    </table>
+  </article><article class="card" style="margin-bottom:var(--gap)">
     <h3 style="margin-bottom:6px">DUEL (Duel)</h3>
     <p class="note" style="margin-bottom:14px">
       <code>Essf…dDUL</code> ·
       score <strong style="font-variant-numeric:tabular-nums">24</strong> ·
       <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
       78% of rules ran ·
-      3m ago
+      8m ago
     </p>
     <table class="findings">
       <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
@@ -113,7 +1239,7 @@
       score <strong style="font-variant-numeric:tabular-nums">13</strong> ·
       <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
       89% of rules ran ·
-      3m ago
+      8m ago
     </p>
     <table class="findings">
       <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
@@ -170,19 +1296,19 @@
       score <strong style="font-variant-numeric:tabular-nums">25</strong> ·
       <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
       78% of rules ran ·
-      3m ago
+      8m ago
     </p>
     <table class="findings">
       <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
       <tbody><tr>
+      <td>Abnormal early trades
+        <span class="rule-test">28 trades across 8 wallet slots (3.5 per wallet, limit 3)</span>
+        <ul class="ev"><li><span class="mono">stats1h</span> = 17 buys / 11 sells / 8 distinct wallets <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $1,758.34 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $2,732.51 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
+      <td class="n">+9</td>
+    </tr><tr>
       <td>Few holders
         <span class="rule-test">holderCount 2 &lt; 25</span>
         <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">28 trades across 8 wallet slots (3.5 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 17 buys / 11 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $1,758.34 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $2,732.51 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
       <td class="n">+9</td>
     </tr><tr>
       <td>Thin liquidity
@@ -226,7 +1352,7 @@
       score <strong style="font-variant-numeric:tabular-nums">35</strong> ·
       <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
       78% of rules ran ·
-      3m ago
+      8m ago
     </p>
     <table class="findings">
       <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
@@ -282,7 +1408,7 @@
       score <strong style="font-variant-numeric:tabular-nums">24</strong> ·
       <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
       67% of rules ran ·
-      3m ago
+      8m ago
     </p>
     <table class="findings">
       <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
@@ -330,1132 +1456,6 @@
       <td class="n quiet">—</td>
     </tr></tbody>
     </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">GLOOB (GLOOB)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>EnP3…GFKY</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">24</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 5.500157324121202 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $5.50 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 2 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">no extensions</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.33 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 5 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Abnormal early trades</span>
-        <span class="rule-test quiet">not evaluated — only 2 trades in the first hour, too few to judge the pattern (need 8)</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">kfc (kfc)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>6qD3…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">32</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1159 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 1,159 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = HWXmR5FU1irgeE2ubzA1jfYtcBQJbaRxVAYndBRYbBn8 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">156 trades across 12 wallet slots (13.0 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 90 buys / 66 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $2,951.04 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $15,814.61 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 4 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 15814.606610782279 &gt;= 5000</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.05 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">Pois (Pois)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>Fx7M…kkzU</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">9</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 38 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 38 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 6ManujmA8hHkNS715bkzvmjyppyDG2YxnWFczKvDreZq <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 7139.712755086087 &gt;= 5000</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 219 &gt;= 25</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">trades 269, wallets 225</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">PCC (Pump Cat Coin)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>BSJd…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">34</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 428 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 428 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = J7R4htTCVo4j2PFezxArDfnjnWQXjagjqrfs8kwKD97E <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1790.1666699652587 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,790.17 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 3 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.70 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Abnormal early trades</span>
-        <span class="rule-test quiet">not evaluated — only 2 trades in the first hour, too few to judge the pattern (need 8)</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">INUX (Alien Shiba Inux)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>8mvM…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">26</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1799.4224905567191 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,799.42 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 34 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 34 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = Gk5EYqKKCcVCYxJndXEw1uU7GCDj9smr75moka8ocGco <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 4 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.42 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">trades 9, wallets 5</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">mayhem (mayhem)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>HUUV…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">38</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1057 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 1,057 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 2 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">42 trades across 6 wallet slots (7.0 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 32 buys / 10 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $2,601.95 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $3,418.13 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 3418.1282744313203 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $3,418.13 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+5</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">wApe (wrappedape)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>2stY…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">32</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 3 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">19 trades across 4 wallet slots (4.8 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 11 buys / 8 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $95.51 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $2,398.18 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 2398.179355218598 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $2,398.18 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 26 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 26 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = Cp48ZtN8irvJL4BgAbtirHcxfkhyj9xCuZGeUxMb9jfX <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+6</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.73 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">ALM (ALL LIVES MATTER)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>6fPj…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">20</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      67% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 1 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 1 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1778.4508507492176 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,778.45 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 5 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Abnormal early trades</span>
-        <span class="rule-test quiet">not evaluated — only 2 trades in the first hour, too few to judge the pattern (need 8)</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">Mayhem (Mayhem)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>CGcH…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">30</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1145.1517163930268 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,145.15 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+12</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 3 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">15 trades across 2 wallet slots (7.5 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 10 buys / 5 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $869.23 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $1,145.15 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.00 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 2 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">LMAO (LMAO)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>Fpxt…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">42</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 486.73308756362724 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $486.73 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+14</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 67 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 67 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 7HAcpvFbErSwg4ozzN7Sf3aSJQ6ofZYwQBVsSNhqeh9a <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+12</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">64 trades across 10 wallet slots (6.4 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 36 buys / 28 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $722.96 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $486.73 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 7 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 7 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+7</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">ALM (ALL LIVES MATTER)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>GD64…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">25</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1789.249239791464 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,789.25 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 3 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 24 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 24 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = GjVvEvjeiCpRvraCSr8jqj7gVTd2CimFmtsY8agCJ1iA <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+6</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.58 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Abnormal early trades</span>
-        <span class="rule-test quiet">not evaluated — only 4 trades in the first hour, too few to judge the pattern (need 8)</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">HABIBO (HABIBO)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>7iPR…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">38</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 953.240612492167 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $953.24 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+12</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 37 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 37 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = AKCif7MxjMF51QHtSkMSEUKgfUEQRsU7WnssVzR9tadg <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">32 trades across 4 wallet slots (8.0 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 15 buys / 17 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $127.55 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $953.24 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 4 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.33 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">Lax (LAX Lue)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>DncG…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">42</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 2351 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 2,351 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1657.8807424689637 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,657.88 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">21 trades across 3 wallet slots (7.0 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 13 buys / 8 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $228.42 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $1,657.88 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 4 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 4 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.46 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">mayhem (mayhem)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>EhRC…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">42</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      78% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1057 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 1,057 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1572.004785334619 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,572.00 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">60 trades across 8 wallet slots (7.5 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 47 buys / 13 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $1,932.65 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $1,572.00 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 5 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 5 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">GT$$$$$AA (GTAAAA66666666666666666)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>2GCm…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">41</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      89% of rules ran ·
-      3m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 2475 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 2,475 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = 3tyLyij7ijTshnFYg4HbcgoYQfFMzh59CJSG511yexHj <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">77 trades across 7 wallet slots (11.0 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 61 buys / 16 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $378.94 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $1,942.80 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1942.7982426074443 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,942.80 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 5 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 5 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+8</td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 1.15 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">joe (joe)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>4pyz…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">10</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
-      78% of rules ran ·
-      8m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">first-hour volume $10,295.019 is 2.9x the $3,560.136 reserve (limit 2x)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 223 buys / 158 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $10,295.02 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $3,560.14 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+6</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 3560.1356822387147 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $3,560.14 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+4</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 80 &gt;= 25</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">GROW (GROW)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>3BVq…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">19</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">watch</span> ·
-      78% of rules ran ·
-      8m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1780.4661056099962 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,780.47 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 2 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 2 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Deployer holds a large share
-        <span class="rule-test">audit.devBalancePercentage 0.02 &lt;= 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 6 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Abnormal early trades</span>
-        <span class="rule-test quiet">not evaluated — only 1 trades in the first hour, too few to judge the pattern (need 8)</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">ALM (Asian Lives Matter)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>7pRF…Zg9V</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">0</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
-      78% of rules ran ·
-      8m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 10156.65626103879 &gt;= 5000</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 88 &gt;= 25</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 4 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">trades 110, wallets 90</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">mayhem (mayhem)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>3nKy…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">39</strong> ·
-      <span style="color:var(--negative);font-variant-numeric:tabular-nums">risky</span> ·
-      78% of rules ran ·
-      8m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1051 &gt;= 10</span>
-        <ul class="ev"><li><span class="mono">audit.devMints</span> = 1,051 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">dev</span> = H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+15</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 3 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 3 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">55 trades across 10 wallet slots (5.5 per wallet, limit 3)</span>
-        <ul class="ev"><li><span class="mono">stats1h</span> = 42 buys / 13 sells / distinct wallets not reported <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">stats1h.buyVolume+sellVolume</span> = $3,571.44 <span class="quiet">jupiter:/tokens/v2/search</span></li><li><span class="mono">liquidity</span> = $3,112.15 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+9</td>
-    </tr><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 3112.1463905067317 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $3,112.15 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+6</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr></tbody>
-    </table>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <h3 style="margin-bottom:6px">GTAVI (Official Grand Theft Auto VI)</h3>
-    <p class="note" style="margin-bottom:14px">
-      <code>6tFC…pump</code> ·
-      score <strong style="font-variant-numeric:tabular-nums">12</strong> ·
-      <span style="color:var(--muted);font-variant-numeric:tabular-nums">clear</span> ·
-      78% of rules ran ·
-      8m ago
-    </p>
-    <table class="findings">
-      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
-      <tbody><tr>
-      <td>Thin liquidity
-        <span class="rule-test">liquidity 1804.913829626311 &lt; 5000</span>
-        <ul class="ev"><li><span class="mono">liquidity</span> = $1,804.91 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+10</td>
-    </tr><tr>
-      <td>Few holders
-        <span class="rule-test">holderCount 19 &lt; 25</span>
-        <ul class="ev"><li><span class="mono">holderCount</span> = 19 <span class="quiet">jupiter:/tokens/v2/search</span></li></ul></td>
-      <td class="n">+2</td>
-    </tr><tr>
-      <td>Mint authority still live
-        <span class="rule-test">mintAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Freeze authority still live
-        <span class="rule-test">freezeAuthority === null</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Risky token extension
-        <span class="rule-test">extensions present but none risky: metadataPointer, tokenMetadata</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td><span class="quiet">Supply concentrated in one wallet</span>
-        <span class="rule-test quiet">not evaluated — holder distribution not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td><span class="quiet">Deployer holds a large share</span>
-        <span class="rule-test quiet">not evaluated — deployer balance not available from this data source</span></td>
-      <td class="n quiet">—</td>
-    </tr><tr>
-      <td>Serial deployer
-        <span class="rule-test">audit.devMints 1 &lt; 10</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr><tr>
-      <td>Abnormal early trades
-        <span class="rule-test">trades 25, wallets 20</span>
-        </td>
-      <td class="n"><span class="quiet">—</span></td>
-    </tr></tbody>
-    </table>
   </article>
 </div></div></section>
 
@@ -1463,6 +1463,178 @@
   <h2>Latest briefs</h2>
   <article class="card" style="margin-bottom:var(--gap)">
     <p class="note" style="margin-bottom:10px">20 pools · sent 3m ago · 3m ago</p>
+    <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:41 UTC&lt;/b&gt;
+15 new Solana pools screened.
+
+🟠 &lt;b&gt;¥¥¥¥ (¥¥¥¥)&lt;/b&gt; — RISKY (44/100)
+&lt;code&gt;6saNa59sanXNCanhafzmGm5ssnK2QmFGh9MMeiT4pump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+11) — Pool holds only $1,453.038 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1453.037867769124&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH has launched 2354 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;2354&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 69 trades across 7 distinct wallets (9.9 per wallet, limit 3).
+   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:41,&quot;sells&quot;:28,&quot;traders&quot;:7}&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;340.8989428404125&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+🟠 &lt;b&gt;PussPuss (CaptainPussPuss)&lt;/b&gt; — RISKY (43/100)
+&lt;code&gt;FY4yctSgySs65M4AZsd6xXoiGTeMeWkhBRdpHCHapump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+14) — Pool holds only $248.937 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;248.93660123393718&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+11) — Deployer BAWk9HBUFHAJnNcNukj2LpAftZY42ALK1qCXZ7BHgGEm has launched 55 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;55&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;BAWk9HBUFHAJnNcNukj2LpAftZY42ALK1qCXZ7BHgGEm&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 51 trades across 2 distinct wallets (25.5 per wallet, limit 3).
+   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:18,&quot;sells&quot;:33,&quot;traders&quot;:2}&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;167.80378346531353&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
+
+🟠 &lt;b&gt;mmrich (makemerich)&lt;/b&gt; — RISKY (37/100)
+&lt;code&gt;3XATrsm9V43EKz5afaknwoe621NB6PNxxkduiHnBpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+13) — Pool holds only $564.861 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;564.8612926718547&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+6) — Deployer Cp48ZtN8irvJL4BgAbtirHcxfkhyj9xCuZGeUxMb9jfX has launched 27 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;27&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;Cp48ZtN8irvJL4BgAbtirHcxfkhyj9xCuZGeUxMb9jfX&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 25 trades across 3 distinct wallets (8.3 per wallet, limit 3).
+   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:11,&quot;sells&quot;:14,&quot;traders&quot;:3}&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;36.57800144477224&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+🟡 &lt;b&gt;XPDOG (Xiaopang)&lt;/b&gt; — WATCH (34/100)
+&lt;code&gt;65pVgtZf7Jfu8kXfryNbgjieDxWwpF9zXcei75fxUHBp&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,803.267 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1803.2665402478415&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer 9cbXAXXXnZbG3pVWgApsgXTPm6J2roQjiWgYnwbA4Q8k has launched 98 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;98&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;9cbXAXXXnZbG3pVWgApsgXTPm6J2roQjiWgYnwbA4Q8k&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;mayhem (mayhem)&lt;/b&gt; — WATCH (32/100)
+&lt;code&gt;6ajend3sSRYPWxkNNUVe79SHsnpy8WRkQqSaJ5XWpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+9) — Pool holds only $1,904.455 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1904.4554119504312&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer CS3EREmMkPMsCswoxjt2oYE41SYhg4t1L6A1TahRRBTy has launched 1207 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;1207&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;CS3EREmMkPMsCswoxjt2oYE41SYhg4t1L6A1TahRRBTy&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+🟡 &lt;b&gt;GT$$$$$AA (GTAAAA66666666666666666)&lt;/b&gt; — WATCH (32/100)
+&lt;code&gt;957Ay1m7nwKfmJbpXT6QeFTzNYJoG9AkV7uCVchApump&lt;/code&gt;
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer 3tyLyij7ijTshnFYg4HbcgoYQfFMzh59CJSG511yexHj has launched 2481 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;2481&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;3tyLyij7ijTshnFYg4HbcgoYQfFMzh59CJSG511yexHj&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 108 trades across 6 distinct wallets (18.0 per wallet, limit 3).
+   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:92,&quot;sells&quot;:16,&quot;traders&quot;:6}&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;630.1054368267021&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+🟡 &lt;b&gt;1212 (National Jacky Liang Day)&lt;/b&gt; — WATCH (32/100)
+&lt;code&gt;355R7Gp3TLt5HpujD7pqvto1KV9r5DyhzG9HAeKDpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,785.471 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1785.4711467585537&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+13) — Deployer 8R5vzq42WyikSe5aeNS925zG3NDYQUunyamZjbytezug has launched 72 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;72&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;8R5vzq42WyikSe5aeNS925zG3NDYQUunyamZjbytezug&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;SATOESHI (Satoeshi)&lt;/b&gt; — WATCH (30/100)
+&lt;code&gt;4YiXoQmhMtwEWHDRGAJ8bJp6dnD23E48ZCZLqWu1pump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+5) — Pool holds only $3,302.416 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;3302.416190075391&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+10) — Token has only 1 holder, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;1&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer 4QRVEqwkJ32J8DxtB56ZKn4seBykpsYRgBf9rXsAqG65 has launched 177 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;177&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;4QRVEqwkJ32J8DxtB56ZKn4seBykpsYRgBf9rXsAqG65&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (67% rule coverage): holder_concentration, dev_holdings, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;Angel (Angel)&lt;/b&gt; — WATCH (30/100)
+&lt;code&gt;CJdv6T6zDyNM7zRy9drvkd6knWNaSK9pBNhW7SCgpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+8) — Pool holds only $2,291.487 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;2291.4874520907065&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+7) — Token has only 7 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;7&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer 2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18 has launched 2784 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;2784&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
+
+🟡 &lt;b&gt;DOGB (Dog Boy)&lt;/b&gt; — WATCH (28/100)
+&lt;code&gt;CLBspzAKLbzv32mrR6sRaXLqzULncQhbUePsRbmWpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,794.725 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1794.7247200002225&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 5 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;5&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+10) — Deployer EKZaaoKLCdNaqDfxywChsmh6pRusgC6pbgP9TZcAwVny has launched 48 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;48&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;EKZaaoKLCdNaqDfxywChsmh6pRusgC6pbgP9TZcAwVny&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;Piggy Pugg (Piggy Puggy)&lt;/b&gt; — WATCH (24/100)
+&lt;code&gt;Bhcgs5nh1dkxg2Do19PcfStEsHAfPTVseHjWe1vJpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+7) — Pool holds only $2,576.737 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;2576.7370676657374&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 18 trades across 4 distinct wallets (4.5 per wallet, limit 3).
+   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:10,&quot;sells&quot;:8,&quot;traders&quot;:4}&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;92.682153472961&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+🟡 &lt;b&gt;PLUMBER (The Plumber)&lt;/b&gt; — WATCH (21/100)
+&lt;code&gt;FZcPaX1HyaWAoZZpPE4ntBbfepV4AE2LXarQ465kpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+5) — Pool holds only $3,486.64 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;3486.639966303901&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 5 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;5&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+8) — Deployer 75B7wWr18xnJm8tk8wmvdiAkUpqP9QNZGCQmnfnhgZBs has launched 35 tokens before this one.
+   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;35&lt;/code&gt; · jupiter:/tokens/v2/search
+   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;75B7wWr18xnJm8tk8wmvdiAkUpqP9QNZGCQmnfnhgZBs&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
+
+🟡 &lt;b&gt;JALAPINU (JALAPINU)&lt;/b&gt; — WATCH (18/100)
+&lt;code&gt;7xs4ujLMrMH7jdYYTmy6z6Ed38Brfk6MwxAtpCeSpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,797.238 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1797.2382963644554&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;Mayhem (Mayhem)&lt;/b&gt; — WATCH (16/100)
+&lt;code&gt;5KhtizMfMYHzwmCYPsEUgcYsnJM8Mx6VHTZ4HZazpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+7) — Pool holds only $2,589.677 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;2589.676679550026&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
+
+🟡 &lt;b&gt;deadbro (deadbro)&lt;/b&gt; — WATCH (15/100)
+&lt;code&gt;3pxYbYpH2N8v1qhxbSZtjpdbJe2Sat4BMe9WFbwLpump&lt;/code&gt;
+• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+9) — Pool holds only $2,164.306 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
+   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;2164.3058931867354&lt;/code&gt; · jupiter:/tokens/v2/search
+• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+6) — Token has only 10 holders, below the 25 floor, so supply sits with a handful of wallets.
+   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;10&lt;/code&gt; · jupiter:/tokens/v2/search
+&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
+
+&lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
+  </article><article class="card" style="margin-bottom:var(--gap)">
+    <p class="note" style="margin-bottom:10px">20 pools · sent 8m ago · 8m ago</p>
     <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:36 UTC&lt;/b&gt;
 18 new Solana pools screened.
 
@@ -1677,7 +1849,7 @@
 
 &lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
   </article><article class="card" style="margin-bottom:var(--gap)">
-    <p class="note" style="margin-bottom:10px">20 pools · sent 8m ago · 8m ago</p>
+    <p class="note" style="margin-bottom:10px">20 pools · sent 13m ago · 13m ago</p>
     <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:31 UTC&lt;/b&gt;
 13 new Solana pools screened.
 
@@ -1820,7 +1992,7 @@
 
 &lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
   </article><article class="card" style="margin-bottom:var(--gap)">
-    <p class="note" style="margin-bottom:10px">20 pools · sent 13m ago · 13m ago</p>
+    <p class="note" style="margin-bottom:10px">20 pools · sent 18m ago · 18m ago</p>
     <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:26 UTC&lt;/b&gt;
 16 new Solana pools screened.
 
@@ -2019,7 +2191,7 @@
 
 &lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
   </article><article class="card" style="margin-bottom:var(--gap)">
-    <p class="note" style="margin-bottom:10px">20 pools · sent 18m ago · 18m ago</p>
+    <p class="note" style="margin-bottom:10px">20 pools · sent 23m ago · 23m ago</p>
     <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:21 UTC&lt;/b&gt;
 14 new Solana pools screened.
 
@@ -2188,210 +2360,6 @@
 • &lt;b&gt;Very few distinct holders&lt;/b&gt; (+6) — Token has only 11 holders, below the 25 floor, so supply sits with a handful of wallets.
    ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;11&lt;/code&gt; · jupiter:/tokens/v2/search
 &lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-&lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
-  </article><article class="card" style="margin-bottom:var(--gap)">
-    <p class="note" style="margin-bottom:10px">20 pools · sent 23m ago · 23m ago</p>
-    <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:var(--step-small);line-height:1.5">&lt;b&gt;Pool Scout — 2026-12-08T08:16 UTC&lt;/b&gt;
-16 new Solana pools screened.
-
-🟠 &lt;b&gt;mayhem (mayhem)&lt;/b&gt; — RISKY (49/100)
-&lt;code&gt;7ydgWJj9iMmGicVDinQdvWEhTYg7YX1Yu71bCeXVpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,737.629 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1737.6291534586662&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th has launched 1025 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;1025&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+15) — Early trading looks inorganic: 66 trades across 9 wallet slots (7.3 per wallet, limit 3); first-hour volume $4,737.095 is 2.7x the $1,737.629 reserve (limit 2x).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:47,&quot;sells&quot;:19,&quot;buyers&quot;:9,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;4737.094918630185&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
-
-🟠 &lt;b&gt;Musk (Musk)&lt;/b&gt; — RISKY (45/100)
-&lt;code&gt;2FNZHt2tmCLcYLZFE2jhrTH7C7WGk4xP3K7HzDAYpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+13) — Pool holds only $517.577 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;517.5765289884407&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 5 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;5&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH has launched 2337 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;2337&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;BkAXfoNvnJ1RPDdUUkCJwrKXq79dAoocKN6T1ztU8TeH&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 70 trades across 9 wallet slots (7.8 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:36,&quot;sells&quot;:34,&quot;buyers&quot;:9,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;295.4116278112398&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
-
-🟠 &lt;b&gt;mayhem (mayhem)&lt;/b&gt; — RISKY (42/100)
-&lt;code&gt;9prEvvnYU4sMDp3Vana6XtNnQbVQkc2NTktUTHuLpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+9) — Pool holds only $1,847.474 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1847.473913805542&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 5 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;5&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer kept a large share of supply&lt;/b&gt; (+1) — Deployer holds 10.20% of supply, above the 10% limit, so the launch wallet can exit into the pool.
-   ↳ &lt;code&gt;audit.devBalancePercentage&lt;/code&gt; = &lt;code&gt;10.1994356942574&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th has launched 1026 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;1026&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;H9TMtTxBL84rqpX8uqC3TpTgM9BmE3bJDPzStFk8U1Th&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 11 trades across 3 wallet slots (3.7 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:9,&quot;sells&quot;:2,&quot;buyers&quot;:3,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;467.23259409594635&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟠 &lt;b&gt;BetOnBlak (BetOnBlack)&lt;/b&gt; — RISKY (39/100)
-&lt;code&gt;BQ4moMXGKSJXE85uAwT6HH1vaxR1Ga3yeFzTnAKkpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,766.837 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1766.8373807688154&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+11) — Deployer CkNWiay4MQZ527cpJe349XBP84a5G4ANDgfsz7o5Y4ed has launched 58 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;58&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;CkNWiay4MQZ527cpJe349XBP84a5G4ANDgfsz7o5Y4ed&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 22 trades across 3 wallet slots (7.3 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:12,&quot;sells&quot;:10,&quot;buyers&quot;:3,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;52.07834258906475&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟠 &lt;b&gt;7 (7⁷7)&lt;/b&gt; — RISKY (35/100)
-&lt;code&gt;GDvKHGkDn5kNTZLZ9W25qZyGoYvcatp6b7Pm3Ubkpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+13) — Pool holds only $551.936 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;551.9357446346245&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+5) — Token has only 12 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;12&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+8) — Deployer 3FRpBAkHeVVNmH2EPuqV2VhUaC1SYaP4yZLGewet37Uy has launched 36 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;36&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;3FRpBAkHeVVNmH2EPuqV2VhUaC1SYaP4yZLGewet37Uy&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 78 trades across 19 wallet slots (4.1 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:47,&quot;sells&quot;:31,&quot;buyers&quot;:19,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;493.84353289028434&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟠 &lt;b&gt;att (attention)&lt;/b&gt; — RISKY (35/100)
-&lt;code&gt;GRTMtVmv3QbJdixXCLkcTECQsA4kGwpmndWkGDSQpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+15) — Pool holds only $35.362 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;35.36159386674037&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+3) — Deployer E25p6h6iGqKxjuphTpCZUB2Vm8TpUWwV8QqMMBEa5Ant has launched 17 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;17&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;E25p6h6iGqKxjuphTpCZUB2Vm8TpUWwV8QqMMBEa5Ant&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 53 trades across 5 wallet slots (10.6 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:25,&quot;sells&quot;:28,&quot;buyers&quot;:5,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;66.3719917064416&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟡 &lt;b&gt;Fireball (Fireball)&lt;/b&gt; — WATCH (34/100)
-&lt;code&gt;7ijCvK2jo3n25rdqvyq3Dx6VVmDFibi2FipEtt9srqmf&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+12) — Pool holds only $964.069 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;964.0691179129376&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+7) — Token has only 7 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;7&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+15) — Deployer EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb has launched 1237 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;1237&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
-
-🟡 &lt;b&gt;WHITE (White Pill)&lt;/b&gt; — WATCH (33/100)
-&lt;code&gt;4eLb4vL2uusRh5aSEhQjcyA14oNh7khkeAzc4yEiREs7&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,784.64 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1784.6400265116404&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+14) — Deployer J5jpFiXS7rdegBAzcHpbfKKuJscPNKYohW14EfyJSTdy has launched 91 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;91&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;J5jpFiXS7rdegBAzcHpbfKKuJscPNKYohW14EfyJSTdy&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (67% rule coverage): holder_concentration, dev_holdings, abnormal_early_trades&lt;/i&gt;
-
-🟡 &lt;b&gt;PussPuss (CaptainPussPuss)&lt;/b&gt; — WATCH (31/100)
-&lt;code&gt;Gthi72YbF7E3vj95Xmhy6MrantokniPByJX2neBQpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+4) — Pool holds only $3,694.361 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;3694.361215522952&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+10) — Deployer BAWk9HBUFHAJnNcNukj2LpAftZY42ALK1qCXZ7BHgGEm has launched 47 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;47&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;BAWk9HBUFHAJnNcNukj2LpAftZY42ALK1qCXZ7BHgGEm&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 64 trades across 6 wallet slots (10.7 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:37,&quot;sells&quot;:27,&quot;buyers&quot;:6,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;516.0783085238659&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟡 &lt;b&gt;CRABOTTER (Otter-san)&lt;/b&gt; — WATCH (29/100)
-&lt;code&gt;76Ljn8BsXTkporiWvq4V564NnPc9ZuwtxXbrFgx3pump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+9) — Pool holds only $1,910.608 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1910.6083937976045&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+12) — Deployer FMXEgKwrWmwYZpQgTZaoWjb8W1uaUVosRutrNicN9bA4 has launched 68 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;68&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;FMXEgKwrWmwYZpQgTZaoWjb8W1uaUVosRutrNicN9bA4&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
-
-🟡 &lt;b&gt;$LBT (ELON MUSK)&lt;/b&gt; — WATCH (29/100)
-&lt;code&gt;B3MheRoqLwWUFYAd8EX447Fv3Phf8FeS5TihU82Apump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+2) — Pool holds only $4,235.542 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;4235.541817705615&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 2 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;2&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+9) — Deployer DrMhVuUkexP4mhfdSPX22uzctZRXCz3ye85SafrX6sZf has launched 40 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;40&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;DrMhVuUkexP4mhfdSPX22uzctZRXCz3ye85SafrX6sZf&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 31 trades across 5 wallet slots (6.2 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:19,&quot;sells&quot;:12,&quot;buyers&quot;:5,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;94.15116509658172&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
-
-🟡 &lt;b&gt;GOTH (Goth Coin)&lt;/b&gt; — WATCH (29/100)
-&lt;code&gt;AEKyhFpBgmeLTF97SbAZauaLVxDXsXoWyWs36UDHpump&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+10) — Pool holds only $1,806.937 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;1806.9365225970153&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+10) — Deployer CYbfJd1ZarzpkE3sLwyigKpeF1159Jw5mXFkbWM3bpJ9 has launched 46 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;46&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;CYbfJd1ZarzpkE3sLwyigKpeF1159Jw5mXFkbWM3bpJ9&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
-
-🟡 &lt;b&gt;MEMESTONK (Memestonk)&lt;/b&gt; — WATCH (28/100)
-&lt;code&gt;Fwo1Ju2NjAPm3uARXN4fE6d98fUnywX1K3zZBva7pnZw&lt;/code&gt;
-• &lt;b&gt;Deployer kept a large share of supply&lt;/b&gt; (+15) — Deployer holds 100.00% of supply, above the 10% limit, so the launch wallet can exit into the pool.
-   ↳ &lt;code&gt;audit.devBalancePercentage&lt;/code&gt; = &lt;code&gt;100&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;DwttPQQKNcxdNZBuhXx2ZR5guYozh2r8c1Z9gUPo4UAW&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+13) — Deployer DwttPQQKNcxdNZBuhXx2ZR5guYozh2r8c1Z9gUPo4UAW has launched 78 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;78&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;DwttPQQKNcxdNZBuhXx2ZR5guYozh2r8c1Z9gUPo4UAW&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (89% rule coverage): holder_concentration&lt;/i&gt;
-
-🟡 &lt;b&gt;MUTAN (Mutant Pad)&lt;/b&gt; — WATCH (24/100)
-&lt;code&gt;GBifva152iXTFvg62WqDxqUsXA5P8KGZmomHRmTXSbDz&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+15) — Pool holds only $121.449 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;121.44888517920378&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+9) — Token has only 3 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;3&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, abnormal_early_trades&lt;/i&gt;
-
-🟡 &lt;b&gt;$LA BEAST ($HAVE A GOOD DAY)&lt;/b&gt; — WATCH (19/100)
-&lt;code&gt;E9GnDNfgy4jmgJGzLsCKJ1atnqDBiJLuTh6gAp94pump&lt;/code&gt;
-• &lt;b&gt;Very few distinct holders&lt;/b&gt; (+8) — Token has only 4 holders, below the 25 floor, so supply sits with a handful of wallets.
-   ↳ &lt;code&gt;holderCount&lt;/code&gt; = &lt;code&gt;4&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+2) — Deployer 52kAvuhSAgjW4WwJaFBspzf1eyMxmovLkddCQwyMMfwx has launched 13 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;13&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;52kAvuhSAgjW4WwJaFBspzf1eyMxmovLkddCQwyMMfwx&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Early trading pattern looks inorganic&lt;/b&gt; (+9) — Early trading looks inorganic: 107 trades across 7 wallet slots (15.3 per wallet, limit 3).
-   ↳ &lt;code&gt;stats1h&lt;/code&gt; = &lt;code&gt;{&quot;buys&quot;:59,&quot;sells&quot;:48,&quot;buyers&quot;:7,&quot;sellers&quot;:0}&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;stats1h.buyVolume+sellVolume&lt;/code&gt; = &lt;code&gt;405.33694148979964&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
-
-🟡 &lt;b&gt;PEAK (Peak)&lt;/b&gt; — WATCH (15/100)
-&lt;code&gt;FgiQ2wafWe3EsUSDwNKHZHgsJUEfDMpQRfAY4WC5qqJS&lt;/code&gt;
-• &lt;b&gt;Pool reserve below floor&lt;/b&gt; (+4) — Pool holds only $3,602.52 of reserve, below the $5,000 floor, so exiting a position will move the price sharply.
-   ↳ &lt;code&gt;liquidity&lt;/code&gt; = &lt;code&gt;3602.519939486575&lt;/code&gt; · jupiter:/tokens/v2/search
-• &lt;b&gt;Deployer has launched many tokens before&lt;/b&gt; (+11) — Deployer RhKyBYgrhiop4wmGvopGLSJyXydVW2Th3vwVkSUNKfK has launched 52 tokens before this one.
-   ↳ &lt;code&gt;audit.devMints&lt;/code&gt; = &lt;code&gt;52&lt;/code&gt; · jupiter:/tokens/v2/search
-   ↳ &lt;code&gt;dev&lt;/code&gt; = &lt;code&gt;RhKyBYgrhiop4wmGvopGLSJyXydVW2Th3vwVkSUNKfK&lt;/code&gt; · jupiter:/tokens/v2/search
-&lt;i&gt;Not evaluated (78% rule coverage): holder_concentration, dev_holdings&lt;/i&gt;
 
 &lt;i&gt;Token and liquidity data from Jupiter — https://jup.ag. Authority flags read from Solana RPC. Not financial advice.&lt;/i&gt;</pre>
   </article>
