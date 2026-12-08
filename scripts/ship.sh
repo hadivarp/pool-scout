@@ -55,7 +55,11 @@ if git grep -nIE -f "$SOFT" -- . ':!scripts/ship.sh' ':!test' ':!package-lock.js
 fi
 
 echo "— scanning full history (credentials)"
-if git log --all -p 2>/dev/null | grep -nIE -f "$HARD" 2>/dev/null \
+# The pathspec excludes this script the same way the working-tree scan does.
+# Without it the gate matches its own pattern list — the literal strings
+# "id_rsa" and "TELEGRAM_BOT_TOKEN=.+" live in the commit that added it — and
+# a gate that fails on its own detector trains you to pass -n to it.
+if git log --all -p -- . ':!scripts/ship.sh' 2>/dev/null | grep -nIE -f "$HARD" 2>/dev/null \
      | grep -viE 'ship\.sh|AAHsecretTOKENvalue|\.env\.example' | grep .; then
   fail "the lines above look like a credential somewhere in history"
 fi
