@@ -1,4 +1,5 @@
 import { type Rule, type RuleContext, type Finding, triggered, passed, unevaluated } from './types.ts';
+import { usd } from '../format.ts';
 
 export const THIN_LIQUIDITY_USD = 5_000;
 
@@ -16,15 +17,15 @@ export const thinLiquidity: Rule = {
       return unevaluated(this, 'pool reserve was not reported by the data source', ev);
     }
     if (reserve >= THIN_LIQUIDITY_USD) {
-      return passed(this, `${path} ${reserve} >= ${THIN_LIQUIDITY_USD}`, `Pool holds $${reserve.toLocaleString('en-US')} of reserve, above the $${THIN_LIQUIDITY_USD.toLocaleString('en-US')} floor.`, ev);
+      return passed(this, `${path} ${usd(reserve)} >= ${usd(THIN_LIQUIDITY_USD)}`, `Pool holds ${usd(reserve)} of reserve, above the ${usd(THIN_LIQUIDITY_USD)} floor.`, ev);
     }
     // Scale the score: at the floor it contributes nothing, at zero the full weight.
     const score = Math.round(this.weight * (1 - reserve / THIN_LIQUIDITY_USD));
     return triggered(
       this,
       score,
-      `${path} ${reserve} < ${THIN_LIQUIDITY_USD}`,
-      `Pool holds only $${reserve.toLocaleString('en-US')} of reserve, below the $${THIN_LIQUIDITY_USD.toLocaleString('en-US')} floor, so exiting a position will move the price sharply.`,
+      `${path} ${usd(reserve)} < ${usd(THIN_LIQUIDITY_USD)}`,
+      `Pool holds only ${usd(reserve)} of reserve, below the ${usd(THIN_LIQUIDITY_USD)} floor, so exiting a position will move the price sharply.`,
       ev,
     );
   },

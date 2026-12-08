@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { esc, renderPage, type PageData } from '../src/web/view.ts';
+import { esc, formatValue, renderPage, type PageData } from '../src/web/view.ts';
 
 const page = (over: Partial<PageData> = {}): PageData => ({
   generatedAt: '2026-12-08T09:00:00.000Z',
@@ -51,8 +51,8 @@ test('evidence values are escaped too', () => {
 
 test('a rule that could not run is shown as not evaluated, never as a pass', () => {
   const html = renderPage(page());
-  assert.match(html, /holder_concentration/);
-  assert.match(html, /not evaluated/);
+  assert.match(html, /Supply concentrated in one wallet/);
+  assert.match(html, /not evaluated — holder distribution not available/);
 });
 
 test('the backtest section says why it is empty rather than showing a zero', () => {
@@ -84,4 +84,78 @@ test('the page carries no host address or credential', () => {
 
 test('esc covers the five characters that matter', () => {
   assert.equal(esc(`<>&"'`), '&lt;&gt;&amp;&quot;&#39;');
+});
+
+// --- formatting: a page is read by people, not by a JSON parser -------------
+
+test('money is formatted, never a raw float', () => {
+  assert.equal(formatValue('liquidity', 375.51294575161563), '$375.51');
+  assert.equal(formatValue('reserveUsd', 102227.1), '$102,227.10');
+});
+
+test('a sub-cent price keeps enough digits to stay a number', () => {
+  assert.equal(formatValue('usdPrice', 0.0000043219), '$0.00000432');
+});
+
+test('ratios go to one decimal and counts stay whole', () => {
+  assert.equal(formatValue('topHolderPct', 12.3456), '12.3');
+  assert.equal(formatValue('holderCount', 1234), '1,234');
+});
+
+test('trade stats read as a sentence, not as JSON', () => {
+  assert.equal(formatValue('stats1h', { buys: 36, sells: 35, traders: 8 }), '36 buys / 35 sells / 8 distinct wallets');
+});
+
+test('an unreported trader count says so rather than showing zero', () => {
+  assert.equal(formatValue('stats1h', { buys: 36, sells: 35, traders: null }), '36 buys / 35 sells / distinct wallets not reported');
+});
+
+test('a missing value says not reported', () => {
+  assert.equal(formatValue('anything', null), 'not reported');
+});
+
+test('rule rows carry a human label with the test underneath', () => {
+  const html = renderPage(page());
+  assert.match(html, /Thin liquidity/);
+  assert.match(html, /class="rule-test"/);
+  // the raw id is no longer the visible row heading
+  assert.doesNotMatch(html, /<td>thin_liquidity/);
+});
+
+test('the findings table is fixed-layout so it cannot push past the card', () => {
+  const html = renderPage(page());
+  assert.match(html, /\.findings \{ table-layout: fixed; width: 100%; \}/);
+  assert.match(html, /overflow-wrap: anywhere/);
+  assert.match(html, /class="findings"/);
+});
+
+test('no raw JSON braces leak into the rendered evidence', () => {
+  const html = renderPage(page({
+    pools: [{
+      ...page().pools[0]!,
+      findings: [{
+        ...page().pools[0]!.findings[0]!,
+        evidence: [{ source: 'jupiter:/tokens/v2', field: 'stats1h', value: { buys: 36, sells: 35, traders: 8 }, fetchedAt: 'x' }],
+      }],
+    }],
+  }));
+  assert.match(html, /36 buys \/ 35 sells \/ 8 distinct wallets/);
+  assert.doesNotMatch(html, /&quot;buys&quot;/);
+});
+
+test('the legacy stored shape is rendered for what it was, not as missing', () => {
+  // Rows written before 8 Dec parked Jupiter's single distinct-wallet count in
+  // `buyers` with a hard zero in `sellers`. The page must not relabel those as
+  // sellers, nor claim the count was never reported.
+  assert.equal(
+    formatValue('stats1h', { buys: 47, sells: 13, buyers: 8, sellers: 0 }),
+    '47 buys / 13 sells / 8 distinct wallets',
+  );
+});
+
+test('a legacy row whose trader count really was absent says so', () => {
+  assert.equal(
+    formatValue('stats1h', { buys: 47, sells: 13, buyers: 0, sellers: 0 }),
+    '47 buys / 13 sells / distinct wallets not reported',
+  );
 });

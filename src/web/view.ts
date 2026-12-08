@@ -7,6 +7,8 @@
  * returns a string, which is what makes it testable.
  */
 
+import { describeValue } from '../format.ts';
+
 export interface Finding {
   ruleId: string;
   evaluated: boolean;
@@ -66,6 +68,30 @@ function shortAddress(a: string): string {
   return a.length <= 12 ? a : `${a.slice(0, 4)}…${a.slice(-4)}`;
 }
 
+/**
+ * Human names for the rules. The page is read by people deciding whether to
+ * trust the score, so the row says what was checked; the machine-readable
+ * rule id and the test that decided it sit underneath in mono.
+ */
+const RULE_LABELS: Record<string, string> = {
+  thin_liquidity: 'Thin liquidity',
+  few_holders: 'Few holders',
+  holder_concentration: 'Supply concentrated in one wallet',
+  dev_holdings: 'Deployer holds a large share',
+  serial_deployer: 'Serial deployer',
+  abnormal_early_trades: 'Abnormal early trades',
+  mint_authority_live: 'Mint authority still live',
+  freeze_authority_live: 'Freeze authority still live',
+  risky_token_extension: 'Risky token extension',
+};
+
+function ruleLabel(id: string): string {
+  const known = RULE_LABELS[id];
+  if (known !== undefined) return known;
+  const words = id.replace(/_/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 function ago(iso: string, now: Date): string {
   const mins = Math.max(0, Math.round((now.getTime() - new Date(iso).getTime()) / 60000));
   if (mins < 60) return `${mins}m ago`;
@@ -80,23 +106,31 @@ function verdictChip(verdict: string): string {
   return `<span style="color:${colour};font-variant-numeric:tabular-nums">${esc(verdict)}</span>`;
 }
 
+export { describeValue as formatValue } from '../format.ts';
+
 function evidenceList(f: Finding): string {
   if (f.evidence.length === 0) return '';
   const items = f.evidence
-    .map((e) => `<li><code>${esc(e.field)}</code> = <code>${esc(JSON.stringify(e.value))}</code> <span class="quiet">${esc(e.source)}</span></li>`)
+    .map((e) => `<li><span class="mono">${esc(e.field)}</span> = ${esc(describeValue(e.field, e.value))} <span class="quiet">${esc(e.source)}</span></li>`)
     .join('');
-  return `<ul style="margin:8px 0 0;padding-left:18px;font-size:var(--step-small)">${items}</ul>`;
+  return `<ul class="ev">${items}</ul>`;
 }
 
 function findingRow(f: Finding): string {
+  // Two columns, not three. The old three-column row squeezed the rule name
+  // to nothing and pushed the score outside the card at narrow widths.
   if (!f.evaluated) {
-    return `<tr><td class="quiet">${esc(f.ruleId)}</td><td class="quiet" colspan="2">not evaluated — ${esc(f.test)}</td></tr>`;
+    return `<tr>
+      <td><span class="quiet">${esc(ruleLabel(f.ruleId))}</span>
+        <span class="rule-test quiet">not evaluated — ${esc(f.test)}</span></td>
+      <td class="n quiet">—</td>
+    </tr>`;
   }
-  const mark = f.triggered ? `+${f.score}` : '—';
   return `<tr>
-      <td>${esc(f.ruleId)}</td>
-      <td><code>${esc(f.test)}</code>${f.triggered ? evidenceList(f) : ''}</td>
-      <td class="n">${esc(mark)}</td>
+      <td>${esc(ruleLabel(f.ruleId))}
+        <span class="rule-test">${esc(f.test)}</span>
+        ${f.triggered ? evidenceList(f) : ''}</td>
+      <td class="n">${f.triggered ? `+${esc(f.score)}` : '<span class="quiet">—</span>'}</td>
     </tr>`;
 }
 
@@ -113,8 +147,8 @@ function poolCard(p: ScoredPool, now: Date): string {
       ${esc(Math.round(p.coverage * 100))}% of rules ran ·
       ${esc(ago(p.assessedAt, now))}${outcome}
     </p>
-    <table>
-      <thead><tr><th>rule</th><th>what decided it</th><th class="n">score</th></tr></thead>
+    <table class="findings">
+      <thead><tr><th>what was checked</th><th class="n">score</th></tr></thead>
       <tbody>${p.findings.map(findingRow).join('')}</tbody>
     </table>
   </article>`;
@@ -164,6 +198,32 @@ export function renderPage(data: PageData): string {
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${SYSTEM_CSS}">
+<style>
+  /* Page-specific only; every colour and size comes from the system tokens.
+     table-layout:fixed plus overflow-wrap is what keeps a long base58 string
+     or a long test sentence inside the card instead of pushing the score
+     column out past its edge. */
+  .card { overflow: hidden; }
+  .findings { table-layout: fixed; width: 100%; }
+  .findings th.n, .findings td.n { width: 5rem; }
+  .findings td, .findings th { overflow-wrap: anywhere; }
+  .findings td { padding-top: 14px; padding-bottom: 14px; }
+  .rule-test {
+    display: block; margin-top: 5px;
+    font-family: var(--mono); font-size: var(--step-small);
+    color: var(--muted); line-height: 1.45; overflow-wrap: anywhere;
+  }
+  .ev {
+    margin: 9px 0 0; padding-left: 17px;
+    font-size: var(--step-small); color: var(--muted);
+    line-height: 1.5; overflow-wrap: anywhere;
+  }
+  .ev li { margin-bottom: 3px; }
+  .mono { font-family: var(--mono); }
+  @media (max-width: 520px) {
+    .findings th.n, .findings td.n { width: 3.5rem; }
+  }
+</style>
 </head>
 <body>
 <div class="demo-return"><div class="demo-return-in">
