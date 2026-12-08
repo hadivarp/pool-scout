@@ -51,9 +51,32 @@ everyday signal.
    a population where they can fire. Raydium and Orca listings are the obvious
    second source.
 4. **Fill `holder_concentration`.** Skipped on 94 of 95, because Jupiter has no
-   top-holder share. Either take it from the Analyst-tier CoinGecko endpoint or
-   compute it from `getTokenLargestAccounts` over Solana RPC, which is free and
-   is the better answer for a project that should not depend on one vendor.
+   top-holder share.
+
+   **Correction, 8 Dec.** An earlier draft of this item said the share could be
+   computed from `getTokenLargestAccounts` over Solana RPC, "which is free".
+   That is wrong. It is an *indexed* method, and every keyless provider gates
+   it: `api.mainnet-beta.solana.com` answers `429 Too many requests for a
+   specific RPC call` on every attempt from two different addresses, while
+   `getAccountInfo` on the same endpoint answers normally; publicnode requires
+   a personal token for indexed requests, dRPC says the method needs a paid
+   plan, Ankr returns 403. The method is free of charge only on an endpoint you
+   have a key for.
+
+   The code path is written and tested regardless, and reads the share from
+   chain the moment `SOLANA_INDEXED_RPC_URL` names an endpoint that will serve
+   the method. Until then the rule keeps reporting itself as not evaluated,
+   which is the correct behaviour: the alternative is a rule that quietly reads
+   as a pass. The remaining options are a free keyed RPC tier, or the
+   Analyst-tier CoinGecko top-holders endpoint once that key arrives on 12 Dec.
+
+   One design note worth keeping whichever source wins: the largest token
+   account on a fresh launch is the pool's own vault, so a naive reading makes
+   every pool look like it has a 90% holder. The implementation resolves each
+   top account's owner and excludes any owner that is not itself owned by the
+   System Program, then reports the excluded share as `programOwnedPct`
+   alongside the wallet share — "90% sits in the curve" and "90% sits in one
+   wallet" are opposite findings and must not render the same.
 
 ## Method note
 
