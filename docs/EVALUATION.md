@@ -159,6 +159,12 @@ in place as the record of that run; the numbers below replace it.
 | `survived` | 13,944 | 57.3% |
 | `pending` | 1,958 | 8.0% |
 
+Those shares are of all **24,334 labelled** pools, `pending` included. Of the
+**22,376 settled** pools — the denominator everything below uses — the split is
+21.1% `rug`, 16.6% `gone`, 62.3% `survived`, which reconciles with the 37.7%
+base rate (21.1 + 16.6). Quote the settled shares against a settled n and the
+labelled shares against a labelled n; mixing the two understates every rate.
+
 27,629 pools tracked; 22,033 reached a `t24h` checkpoint. Scorable sample
 n=22,376 — settled pools that also carry a first assessment.
 
