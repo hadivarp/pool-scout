@@ -8,7 +8,7 @@ export const thinLiquidity: Rule = {
   id: 'thin_liquidity',
   title: 'Pool reserve below floor',
   severity: 'high',
-  weight: 15,
+  weight: 3,
   evaluate(ctx: RuleContext): Finding {
     const reserve = ctx.pool.reserveUsd;
     const path = ctx.pool.fieldPaths.reserveUsd ?? 'reserveUsd';

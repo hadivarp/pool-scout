@@ -12,7 +12,7 @@ export const serialDeployer: Rule = {
   id: 'serial_deployer',
   title: 'Deployer has launched many tokens before',
   severity: 'medium',
-  weight: 15,
+  weight: 3,
   evaluate(ctx: RuleContext): Finding {
     if (ctx.dev === null || ctx.dev.priorMints === null) {
       return unevaluated(this, 'deployer history not available from this data source');

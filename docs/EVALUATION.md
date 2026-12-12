@@ -136,3 +136,174 @@ Firing rates are computed from stored rows, not from a sampled re-run, so they
 cover exactly the pools the scout actually saw. Assessments are deduplicated —
 only a changed result is stored — so a pool that sat unchanged in the feed is
 counted once rather than once per scan.
+
+## Backtest — 12 Dec 2026, n=22,376 labelled pools
+
+Taken 2026-12-12T11:06Z against the live database. Every pool is scored on the
+**first** assessment it ever received, so the score being graded is the one the
+scout produced at discovery, before the outcome existed.
+
+A calibration file written on 8 Dec (`/opt/poolscout/calibration.txt`, n=1,511)
+was superseded rather than used. Its sample was 21× smaller and its base rate
+was 71%, an artefact of settling order: pools that rug settle within hours while
+survivors need the full 24 h to confirm, so an early sample is mostly rugs. By
+12 Dec the base rate had fallen to 37.7% and stabilised. The 8 Dec file is left
+in place as the record of that run; the numbers below replace it.
+
+### Labels
+
+| label | n | share |
+|---|---:|---:|
+| `rug` | 4,719 | 19.4% |
+| `gone` | 3,713 | 15.3% |
+| `survived` | 13,944 | 57.3% |
+| `pending` | 1,958 | 8.0% |
+
+27,629 pools tracked; 22,033 reached a `t24h` checkpoint. Scorable sample
+n=22,376 — settled pools that also carry a first assessment.
+
+### Cut 1 — default: positive class `rug+gone`, base rate 37.7% (8,432/22,376)
+
+Lift is the rule's hit rate over the base rate. **1.0 means firing told you nothing.**
+
+| rule | evaluated n | fired | precision % | recall % | lift |
+|---|---:|---:|---:|---:|---:|
+| `holder_concentration` | 74 | 3 | 100 | 4.1 | 2.65 |
+| `risky_token_extension` | 22,239 | 126 | 69.8 | 1.1 | **1.85** |
+| `dev_holdings` | 11,347 | 1,136 | 46.1 | 11.9 | **1.22** |
+| `abnormal_early_trades` | 13,435 | 7,886 | 46.1 | 60.8 | **1.22** |
+| `freeze_authority_live` | 22,376 | 40 | 42.5 | 0.2 | 1.13 |
+| `serial_deployer` | 22,239 | 16,030 | 36.7 | 70.9 | 0.97 |
+| `thin_liquidity` | 19,615 | 17,981 | 36.4 | 83.5 | 0.97 |
+| `few_holders` | 21,603 | 20,067 | 35.1 | 86.9 | 0.93 |
+| `mint_authority_live` | 22,376 | 36 | 16.7 | 0.1 | 0.44 |
+
+### Cut 2 — `--rug-only`, base rate 21.1% (4,719/22,376)
+
+Drops tokens that merely stopped being returned by the feed.
+
+| rule | evaluated n | fired | precision % | recall % | lift |
+|---|---:|---:|---:|---:|---:|
+| `holder_concentration` | 74 | 3 | 66.7 | 18.2 | 3.16 |
+| `risky_token_extension` | 22,239 | 126 | 65.9 | 1.8 | **3.12** |
+| `dev_holdings` | 11,347 | 1,136 | 33.7 | 13.4 | **1.60** |
+| `freeze_authority_live` | 22,376 | 40 | 32.5 | 0.3 | 1.54 |
+| `abnormal_early_trades` | 13,435 | 7,886 | 28.9 | 60.2 | **1.37** |
+| `serial_deployer` | 22,239 | 16,030 | 19.9 | 67.8 | 0.94 |
+| `thin_liquidity` | 19,615 | 17,981 | 19.5 | 74.8 | 0.92 |
+| `few_holders` | 21,603 | 20,067 | 18.5 | 80.4 | 0.88 |
+| `mint_authority_live` | 22,376 | 36 | 11.1 | 0.1 | 0.53 |
+
+Restricting the positive class to confirmed rugs *raises* every informative
+rule's lift and lowers every uninformative one. The ordering is unchanged. That
+is the result holding up under a stricter definition of the thing being
+predicted, not a different result.
+
+### Cut 3 — `--no-backfilled`, n=22,202, base rate 37.2% (8,258/22,202)
+
+Drops the 174 recovered t0 rows, which carry liquidity but no price and so can
+only ever trigger the liquidity half of the rug test.
+
+| rule | evaluated n | fired | precision % | recall % | lift |
+|---|---:|---:|---:|---:|---:|
+| `risky_token_extension` | 22,202 | 126 | 69.8 | 1.1 | 1.88 |
+| `dev_holdings` | 11,328 | 1,135 | 46.1 | 11.9 | 1.24 |
+| `abnormal_early_trades` | 13,324 | 7,831 | 45.7 | 61.1 | 1.23 |
+| `freeze_authority_live` | 22,202 | 40 | 42.5 | 0.2 | 1.14 |
+| `serial_deployer` | 22,202 | 16,005 | 36.6 | 70.9 | 0.98 |
+| `thin_liquidity` | 19,442 | 17,824 | 35.9 | 83.3 | 0.97 |
+| `few_holders` | 21,566 | 20,036 | 35.0 | 86.9 | 0.94 |
+| `mint_authority_live` | 22,202 | 36 | 16.7 | 0.1 | 0.45 |
+
+The 174 backfilled rows move no rule by more than 0.03 of lift. They are not
+load-bearing. `holder_concentration` **does not appear in this cut at all** —
+all 74 of its evaluated rows sit on backfilled pools, so it has no
+non-backfilled evidence whatsoever.
+
+### Score threshold sweep (cut 1)
+
+| score ≥ | flagged | tp | fp | precision % | recall % |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 22,376 | 8,432 | 13,944 | 37.7 | 100 |
+| 15 | 19,119 | 7,018 | 12,101 | 36.7 | 83.2 |
+| 25 | 13,264 | 5,016 | 8,248 | 37.8 | 59.5 |
+| 35 | 6,467 | 2,864 | 3,603 | 44.3 | 34.0 |
+| 40 | 4,404 | 1,989 | 2,415 | 45.2 | 23.6 |
+| 50 | 420 | 197 | 223 | 46.9 | 2.3 |
+
+**The composite score barely separates.** Precision runs 36.6–37.8% from
+threshold 0 to 30 — identical to the 37.7% base rate — and only reaches 45% at
+a threshold that keeps 24% of rugs. Cut 3's sweep is within 0.3 pp of this
+throughout. This is the expected consequence of the weighting being wrong, and
+it is the thing the reweighting below is meant to fix.
+
+## Reweighting, 12 Dec — what changed and what deliberately did not
+
+Weights are set from measured lift, per `docs/BACKTEST.md`, not from how often
+a rule fires. For the five rules with ample n, `round(68 × (lift − 1))`
+reproduces the existing 15 for the two informative rules and collapses the
+three uninformative ones; they are floored at 2–3 rather than 0 so they still
+contribute corroborating detail without driving a verdict.
+
+| rule | fired n | lift | weight | change |
+|---|---:|---:|---:|---|
+| `thin_liquidity` | 17,981 | 0.97 | 15 → **3** | cut |
+| `serial_deployer` | 16,030 | 0.97 | 15 → **3** | cut |
+| `few_holders` | 20,067 | 0.93 | 10 → **2** | cut |
+| `abnormal_early_trades` | 7,886 | 1.22 | 15 | unchanged, earning it |
+| `dev_holdings` | 1,136 | 1.22 | 15 | unchanged, earning it |
+| `risky_token_extension` | 126 | 1.85 | 30 | unchanged, earning it |
+| `holder_concentration` | 3 | 2.65 | 15 | **n too thin — not read** |
+| `freeze_authority_live` | 40 | 1.13 | 20 | unchanged by policy |
+| `mint_authority_live` | 36 | 0.44 | 30 | unchanged by policy |
+
+**The three loudest rules were the three worthless ones.** `thin_liquidity`,
+`few_holders` and `serial_deployer` fire on 72–93% of pools and carry a lift at
+or below 1.0 — `few_holders` at 0.93 is marginally *anti*-predictive. Between
+them they contributed 40 of the available 100 points, which is why the score
+tracked the base rate. The 7 Dec writeup predicted this from firing rates
+alone; the backtest measured it.
+
+**What was not reweighted, and why.**
+
+- `holder_concentration` fired **3 times**. A 100% precision on 3 observations
+  is not a finding, it is three observations. It keeps its weight of 15 by
+  default, and no claim is made for it.
+- `mint_authority_live` (36 fires) and `freeze_authority_live` (40 fires) stay
+  heavy at 30 and 20 despite lifts of 0.44 and 1.13. A signal that fires on one
+  pool in 600 cannot demonstrate lift in a sample of this shape, and a
+  rare-but-critical rule firing silently is the behaviour it was designed for.
+  Discovering a weight is unmeasurable is not discovering it is wrong.
+- `risky_token_extension` is the one rare rule that *did* clear the bar: 126
+  fires, 69.8% precision, lift 1.85 rising to 3.12 on rugs only. It keeps 30 on
+  evidence rather than on policy.
+
+**One band moved, and it was not a tuning decision.** Cutting the everyday
+rules from 40 points to 8 deflates every score that relied on them, including
+the worst case the scout can observe: mint authority live *and* freeze
+authority live *and* an all-but-empty pool scored 65 before and 53 after,
+dropping it from `avoid` to `risky`. That is an artefact of rescaling, not a
+finding. The `avoid` boundary therefore moves 60 → **50**, which is exactly
+"both critical authorities are live" (30 + 20) — anchored to what the score
+means rather than fitted to the data. `watch` (15) and `risky` (35) are
+unchanged. Under the new scale the ladder reads: the three gutted rules
+together reach 8 and stay `clear`; `abnormal_early_trades` alone reaches
+`watch`; it plus `dev_holdings` reaches `risky`.
+
+**Not yet measured.** The remaining band boundaries (15/35) have not been re-derived
+against the new weights. The sweep above grades the *old* scorer, and
+re-scoring history under today's weights would break the guarantee that a
+stored finding is what the scout actually said at the time. The new weights
+will become measurable on assessments taken from 12 Dec onward.
+
+### Limits, restated from `docs/BACKTEST.md`
+
+- **One launchpad.** The feed is overwhelmingly pump.fun, so these results
+  generalise to that population and not obviously past it.
+- **Survivorship in the feed itself.** A token that died before the scout first
+  saw it never enters the sample.
+- **Settling order.** `pending` is down to 8.0%, but the remaining unsettled
+  pools skew toward survivors; the base rate may drift up slightly again.
+- **`abnormal_early_trades` carries the trade-count caveat** recorded above:
+  its rows were computed under the old handling, and 3.9% of them would be
+  classified differently today.

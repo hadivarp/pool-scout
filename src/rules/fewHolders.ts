@@ -11,7 +11,7 @@ export const fewHolders: Rule = {
   id: 'few_holders',
   title: 'Very few distinct holders',
   severity: 'medium',
-  weight: 10,
+  weight: 2,
   evaluate(ctx: RuleContext): Finding {
     const count = ctx.holders?.holderCount ?? null;
     if (ctx.holders === null || count === null) {

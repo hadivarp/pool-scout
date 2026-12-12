@@ -16,8 +16,14 @@ export interface Assessment {
   assessedAt: string;
 }
 
+// The top band is anchored to meaning, not fitted to data: 50 is exactly
+// "mint authority live (30) and freeze authority live (20)". Both live is the
+// worst thing this scout can observe, so it must reach `avoid` on its own.
+// The 12 Dec reweighting cut the everyday rules from 40 points to 8, which
+// would otherwise have deflated that case to `risky` purely as an artefact of
+// rescaling. See docs/EVALUATION.md.
 export function verdictFor(score: number): Verdict {
-  if (score >= 60) return 'avoid';
+  if (score >= 50) return 'avoid';
   if (score >= 35) return 'risky';
   if (score >= 15) return 'watch';
   return 'clear';
